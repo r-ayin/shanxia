@@ -227,6 +227,44 @@ button {
   opacity: 1;
 }
 
+#cf-root {
+  z-index: auto !important;
+  pointer-events: none !important;
+  isolation: auto;
+}
+
+#cf-root .xp-canvas {
+  z-index: 4 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  opacity: 0.42 !important;
+  mix-blend-mode: soft-light;
+}
+
+#cf-root .cursor-w {
+  z-index: 80 !important;
+  mix-blend-mode: normal;
+  width: 0;
+  height: 0;
+}
+
+#cf-root .cursor {
+  position: absolute;
+  left: -47.5px;
+  top: -47.5px;
+  width: 95px;
+  height: 95px;
+  overflow: visible;
+}
+
+#cf-root .cursor-w .hover-text {
+  color: rgba(248, 242, 229, 0.92);
+}
+
+body.annotation-mode #cf-root .cursor-w {
+  display: none !important;
+}
+
 body.annotation-mode {
   cursor: crosshair;
 }

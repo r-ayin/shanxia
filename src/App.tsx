@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import { assetGroups, benefits, faqItems, footerGroups, navItems, siteText } from './content';
 import { ExperienceStage } from './components/ExperienceStage';
 import { CustomCursor } from './components/CustomCursor';
+import { CursorFluidSource } from './components/CursorFluidSource';
 import { AnnotationLayer } from './components/AnnotationLayer';
 
 function App() {
@@ -43,6 +44,7 @@ function App() {
 
   return (
     <>
+      <CursorFluidSource />
       <CustomCursor />
       <AnnotationLayer />
       <header className={headerClass}>

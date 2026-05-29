@@ -111,7 +111,6 @@ export function ExperienceStage({ soundEnabled, onSoundChange }: ExperienceStage
           </figure>
         </div>
         <div className="opening-paper-wash" aria-hidden="true" />
-        <WaterStainLayer hostRef={stickyRef} />
         <div className="experience-vignette" />
 
         <OpeningPoem poem={openingPoems[0]} className="opening-poem-primary" />
