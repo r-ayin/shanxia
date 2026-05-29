@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>沉浸式体验页项目完整说明</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0b09;
+        --panel: #171410;
+        --panel-2: #201b15;
+        --text: #f3ead9;
+        --muted: #b8ad9c;
+        --line: rgba(243, 234, 217, 0.16);
+        --accent: #f0bd65;
+        --blue: #76e2ff;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        line-height: 1.65;
+      }
+      a { color: var(--accent); }
+      code, pre {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+      pre {
+        overflow: auto;
+        padding: 18px;
+        border: 1px solid var(--line);
+        background: #090806;
+      }
+      .page {
+        display: grid;
+        grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      aside {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: auto;
+        padding: 28px 22px;
+        border-right: 1px solid var(--line);
+        background: #090806;
+      }
+      aside h1 {
+        margin: 0 0 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 27px;
+        line-height: 1.05;
+        font-weight: 400;
+      }
+      aside p {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      aside nav {
+        display: grid;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      aside nav a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+      }
+      aside nav a:hover { color: var(--text); }
+      main {
+        width: min(1180px, 100%);
+        padding: 56px clamp(22px, 5vw, 72px) 120px;
+      }
+      section {
+        padding: 34px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      h2 {
+        margin: 0 0 18px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(30px, 4vw, 54px);
+        line-height: 1.02;
+        font-weight: 400;
+      }
+      h3 {
+        margin: 28px 0 10px;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+      p { color: var(--muted); }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 18px 0 26px;
+        font-size: 14px;
+      }
+      th, td {
+        vertical-align: top;
+        padding: 12px 11px;
+        border: 1px solid var(--line);
+      }
+      th {
+        width: 24%;
+        color: var(--text);
+        background: rgba(243, 234, 217, 0.06);
+        text-align: left;
+      }
+      td { color: var(--muted); }
+      .hero {
+        padding: 0 0 42px;
+      }
+      .hero h2 {
+        max-width: 860px;
+        font-size: clamp(42px, 7vw, 84px);
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .pill {
+        padding: 7px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .card {
+        min-height: 132px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .card strong {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--text);
+      }
+      .flow {
+        display: grid;
+        gap: 10px;
+        margin: 18px 0;
+      }
+      .flow div {
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .flow span {
+        color: var(--accent);
+        font-family: Consolas, monospace;
+      }
+      .status-good { color: #9ee6a8; }
+      .status-warn { color: var(--accent); }
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      @media (max-width: 900px) {
+        .page { grid-template-columns: 1fr; }
+        aside { position: relative; height: auto; }
+        .cards, .two-col { grid-template-columns: 1fr; }
+        th { width: 34%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <aside>
+        <h1>沉浸式体验页项目完整说明</h1>
+        <p>生成时间：2026-05-28<br />项目目录：E:\x-tool\xia<br />本地地址：http://127.0.0.1:5173</p>
+        <nav>
+          <a href="#overview">项目定位</a>
+          <a href="#current">当前状态</a>
+          <a href="#stack">技术栈</a>
+          <a href="#opening">开屏区</a>
+          <a href="#interactions">交互逻辑</a>
+          <a href="#annotations">标注系统</a>
+          <a href="#codes">业务编码</a>
+          <a href="#modules">页面模块</a>
+          <a href="#assets">素材建议</a>
+          <a href="#run">运行与验证</a>
+          <a href="#next">下一步</a>
+        </nav>
+      </aside>
+      <main>
+        <section class="hero" id="overview">
+          <h2>一个可标注、可替换、可继续填充的沉浸式体验页</h2>
+          <p>项目基于 React、Vite、Three.js、GSAP 和 Lenis 构建。当前保留参考体验的滚动、鼠标、WebGL 与页面模块结构，但内容已经转换为中文占位，并加入业务元素编码与页面标注工具。</p>
+          <div class="meta">
+            <span class="pill">React</span>
+            <span class="pill">Vite</span>
+            <span class="pill">Three.js</span>
+            <span class="pill">GSAP</span>
+            <span class="pill">Lenis</span>
+            <span class="pill">标注系统 v2</span>
+          </div>
+        </section>
+
+        <section id="current">
+          <h2>当前页面状态</h2>
+          <div class="cards">
+            <div class="card"><strong>开屏高度</strong><span class="status-good">已改为 2 屏：200vh</span></div>
+            <div class="card"><strong>页头品牌</strong><span class="status-good">已从页头删除</span></div>
+            <div class="card"><strong>开屏主文字</strong><span class="status-good">已删除</span></div>
+            <div class="card"><strong>开屏声音按钮</strong><span class="status-good">已删除</span></div>
+            <div class="card"><strong>WebGL 水彩</strong><span>保留</span></div>
+            <div class="card"><strong>标注工具</strong><span>保留，支持写入 annotations/latest.json</span></div>
+          </div>
+        </section>
+
+        <section id="stack">
+          <h2>技术栈</h2>
+          <table>
+            <tr><th>构建工具</th><td>Vite</td></tr>
+            <tr><th>UI 框架</th><td>React + TypeScript</td></tr>
+            <tr><th>三维/画布</th><td>Three.js，程序化水彩平面，粒子，离屏鼠标画笔场</td></tr>
+            <tr><th>动画</th><td>GSAP、CSS transition/keyframes</td></tr>
+            <tr><th>滚动</th><td>Lenis 平滑滚动</td></tr>
+            <tr><th>图标</th><td>lucide-react</td></tr>
+            <tr><th>标注保存</th><td>Vite middleware + annotations/latest.json</td></tr>
+          </table>
+        </section>
+
+        <section id="opening">
+          <h2>开屏区</h2>
+          <table>
+            <tr><th>高度</th><td>200vh</td></tr>
+            <tr><th>逻辑屏数</th><td>2 屏</td></tr>
+            <tr><th>每屏尺寸</th><td>100vw × 100vh</td></tr>
+            <tr><th>你最近标注时的视口</th><td>2133 × 1012 CSS 像素</td></tr>
+            <tr><th>当前主视觉</th><td>WebGL 程序化水彩画布</td></tr>
+            <tr><th>推荐下一版</th><td>用 COVER-001 / COVER-002 两张封面图做滚动交叉淡化</td></tr>
+          </table>
+          <div class="flow">
+            <div><span>1</span> 第 1 屏展示封面图 1</div>
+            <div><span>2</span> 滚动中图 1 轻微放大、变暗、视差</div>
+            <div><span>3</span> 中段图 1 淡出，图 2 淡入</div>
+            <div><span>4</span> 第 2 屏展示封面图 2</div>
+            <div><span>5</span> 继续滚动进入订阅区</div>
+          </div>
+        </section>
+
+        <section id="interactions">
+          <h2>交互逻辑</h2>
+          <div class="two-col">
+            <div>
+              <h3>鼠标动效</h3>
+              <p>鼠标移动会驱动自定义光标、磁吸按钮、体验区视差、WebGL 镜头偏移，以及离屏画笔场。画笔场再被主画布采样，用来改变局部颜色、亮度和纹理。</p>
+            </div>
+            <div>
+              <h3>页面按钮</h3>
+              <p>导航、登录、页脚链接和结账入口目前是中文占位弹层。订阅按钮会滚动到订阅区。重新开始按钮会滚回顶部。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="annotations">
+          <h2>标注系统</h2>
+          <p>左下角“标注”按钮可以打开页面标注模式。拖拽框选区域后，可以选择关联主体、操作类型并填写说明。</p>
+          <table>
+            <tr><th>标注文件</th><td>annotations/latest.json</td></tr>
+            <tr><th>格式版本</th><td>2</td></tr>
+            <tr><th>已有主体</th><td>选择业务编码后，页面会出现蓝色主体高亮框</td></tr>
+            <tr><th>新增内容</th><td>选择 NEW-000，系统保存视口、滚动、坐标、命中元素和所在区块</td></tr>
+            <tr><th>操作类型</th><td>modify、add、remove、question</td></tr>
+          </table>
+        </section>
+
+        <section id="codes">
+          <h2>业务编码</h2>
+          <table>
+            <tr><th>BRAND-001</th><td>站点品牌名；页头已删除，加载器仍保留品牌字标</td></tr>
+            <tr><th>BRAND-002</th><td>顶部导航；保留</td></tr>
+            <tr><th>BRAND-003</th><td>占位弹层文案；保留</td></tr>
+            <tr><th>EXP-001</th><td>三段主叙事文字；开屏已删除，数据仍在 content.ts</td></tr>
+            <tr><th>EXP-002</th><td>全文展开面板；代码保留，但开屏文字触发入口已删除</td></tr>
+            <tr><th>EXP-003</th><td>画面展开面板；保留，可由“滚动探索”打开</td></tr>
+            <tr><th>VIS-001</th><td>3D 场景模型/画布场景；当前为程序化 WebGL</td></tr>
+            <tr><th>VIS-002</th><td>纸张/背景纹理；当前为着色器生成</td></tr>
+            <tr><th>VIS-003</th><td>主画面图集；当前为生成水彩颜色场</td></tr>
+            <tr><th>VIS-004</th><td>鼠标水彩画笔场；保留</td></tr>
+            <tr><th>MEDIA-001</th><td>主环境音；开屏按钮已删除，分享区声音按钮仍保留</td></tr>
+            <tr><th>MEDIA-002</th><td>文字段落音轨；逻辑保留</td></tr>
+            <tr><th>MEDIA-003</th><td>画面段落音轨；逻辑保留</td></tr>
+            <tr><th>MEDIA-004</th><td>分享封面图；待接入真实素材</td></tr>
+            <tr><th>BIZ-001</th><td>订阅权益三项；保留</td></tr>
+            <tr><th>BIZ-002</th><td>订阅按钮与价格；保留</td></tr>
+            <tr><th>BIZ-003</th><td>常见问题；保留</td></tr>
+            <tr><th>LINK-001</th><td>页脚链接组；保留</td></tr>
+            <tr><th>LINK-002</th><td>奖项/外链标签；保留</td></tr>
+          </table>
+        </section>
+
+        <section id="modules">
+          <h2>页面模块</h2>
+          <div class="cards">
+            <div class="card"><strong>Header</strong>导航、登录、订阅、移动菜单；品牌已删除。</div>
+            <div class="card"><strong>ExperienceStage</strong>2 屏 WebGL 开屏、水彩、粒子、鼠标画笔、滚动探索。</div>
+            <div class="card"><strong>Subscription</strong>订阅介绍、权益、年度订阅、赠送入口。</div>
+            <div class="card"><strong>FAQ</strong>5 条问答，GSAP 高度动画。</div>
+            <div class="card"><strong>Asset Inventory</strong>6 组、19 个可替换元素编码。</div>
+            <div class="card"><strong>Footer</strong>外链标签、链接组、版权。</div>
+          </div>
+        </section>
+
+        <section id="assets">
+          <h2>素材建议</h2>
+          <table>
+            <tr><th>桌面封面</th><td>3840 × 2160，最低建议 2560 × 1440</td></tr>
+            <tr><th>移动端封面</th><td>1440 × 2560</td></tr>
+            <tr><th>纸张纹理</th><td>2048 × 2048 或 4096 × 4096</td></tr>
+            <tr><th>主画面图集</th><td>横向 2048px 以上</td></tr>
+            <tr><th>分享图</th><td>1200 × 630</td></tr>
+            <tr><th>环境音</th><td>30-90 秒无缝循环</td></tr>
+          </table>
+        </section>
+
+        <section id="run">
+          <h2>运行与验证</h2>
+          <pre><code>npm install
+npm run dev
+npm run build
+npm run preview</code></pre>
+          <p>最近验证：npm run build 通过；浏览器检查确认开屏为 2 屏，页头品牌、开屏文字、开屏声音按钮已经移除。</p>
+        </section>
+
+        <section id="next">
+          <h2>当前待定与下一步</h2>
+          <ul>
+            <li>两张开屏封面图方案尚未落地。</li>
+            <li>真实图片、视频、音频、字体、模型和纹理待提供。</li>
+            <li>支付、订阅、登录、会员、购物车、联系表单和 CMS 尚未接入。</li>
+            <li>建议下一步新增 COVER-001 / COVER-002，并把开屏主视觉换成两张图片滚动封面。</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
