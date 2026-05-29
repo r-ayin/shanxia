@@ -1,4 +1,4 @@
-import { type CSSProperties, type RefObject, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { assetSlots, experienceCopy, openingHeroTitle, openingPoems, openingVisualTuning, siteText } from '../content';
 import { createAmbientEngine } from '../lib/sound';
@@ -193,264 +193,12 @@ function OpeningPoem({ poem, className }: { poem: (typeof openingPoems)[number];
   );
 }
 
-type WaterStain = {
-  x: number;
-  y: number;
-  radius: number;
-  createdAt: number;
-  seed: number;
-  force: number;
-  speed: number;
-};
-
-function WaterStainLayer({ hostRef }: { hostRef: RefObject<HTMLDivElement | null> }) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const host = hostRef.current;
-    if (!canvas || !host || matchMedia('(pointer: coarse)').matches) return;
-
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
-
-    const stains: WaterStain[] = [];
-    const pointer = { x: 0, y: 0, active: false };
-    let lastPoint: { x: number; y: number; time: number } | null = null;
-    let dpr = 1;
-    let width = 0;
-    let height = 0;
-    let rafId = 0;
-
-    const resize = () => {
-      const rect = host.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 1.8);
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const addStain = (x: number, y: number, speed: number, force = 1) => {
-      const radius = clamp(54 + speed * 0.26 + Math.random() * 20, 58, 165) * force;
-      stains.push({
-        x,
-        y,
-        radius,
-        createdAt: performance.now(),
-        seed: Math.random() * 1000,
-        force,
-        speed,
-      });
-      if (stains.length > 96) stains.splice(0, stains.length - 96);
-    };
-
-    const move = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return;
-      const rect = host.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
-      pointer.x = x;
-      pointer.y = y;
-      pointer.active = true;
-      const now = performance.now();
-      if (!lastPoint) {
-        lastPoint = { x, y, time: now };
-        addStain(x, y, 0, 0.84);
-        return;
-      }
-
-      const dx = x - lastPoint.x;
-      const dy = y - lastPoint.y;
-      const distance = Math.hypot(dx, dy);
-      const elapsed = Math.max(16, now - lastPoint.time);
-      const speed = distance / elapsed;
-
-      if (distance > 9 || elapsed > 70) {
-        const steps = Math.max(1, Math.min(5, Math.floor(distance / 42)));
-        for (let index = 1; index <= steps; index += 1) {
-          const t = index / steps;
-          addStain(lastPoint.x + dx * t, lastPoint.y + dy * t, speed * 80, 0.86 + Math.min(speed * 10, 0.42));
-        }
-        lastPoint = { x, y, time: now };
-      }
-    };
-
-    const down = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return;
-      const rect = host.getBoundingClientRect();
-      addStain(event.clientX - rect.left, event.clientY - rect.top, 70, 1.28);
-    };
-
-    const leave = () => {
-      pointer.active = false;
-      lastPoint = null;
-    };
-
-    const drawIrregularBlob = (stain: WaterStain, radius: number, alpha: number, now: number) => {
-      const sides = 34;
-      ctx.beginPath();
-      for (let index = 0; index <= sides; index += 1) {
-        const angle = (index / sides) * Math.PI * 2;
-        const wobble =
-          1 +
-          Math.sin(angle * 2.1 + stain.seed) * 0.12 +
-          Math.sin(angle * 5.7 + stain.seed * 0.43) * 0.08 +
-          Math.sin(angle * 9.0 + now * 0.001 + stain.seed) * 0.025;
-        const x = stain.x + Math.cos(angle) * radius * wobble * (1 + stain.speed * 0.006);
-        const y = stain.y + Math.sin(angle) * radius * wobble * (0.78 + stain.force * 0.12);
-        if (index === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-
-      const gradient = ctx.createRadialGradient(stain.x, stain.y, radius * 0.05, stain.x, stain.y, radius);
-      gradient.addColorStop(0, `rgba(160, 200, 170, ${alpha * 0.2})`);
-      gradient.addColorStop(0.42, `rgba(116, 164, 128, ${alpha * 0.18})`);
-      gradient.addColorStop(0.72, `rgba(118, 154, 128, ${alpha * 0.14})`);
-      gradient.addColorStop(1, `rgba(226, 236, 214, 0)`);
-      ctx.fillStyle = gradient;
-      ctx.fill();
-    };
-
-    const drawStain = (stain: WaterStain, now: number) => {
-      const age = now - stain.createdAt;
-      const life = 7200;
-      const p = clamp(age / life, 0, 1);
-      const wet = 1 - smoothRange(p, 0.1, 0.72);
-      const dry = 1 - smoothRange(p, 0.68, 1);
-      const alpha = (0.56 * wet + 0.18 * dry) * stain.force;
-      const radius = stain.radius * (0.78 + p * 0.68);
-      if (alpha <= 0.006) return;
-
-      ctx.save();
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.filter = `blur(${1.2 + p * 2.2}px)`;
-      drawIrregularBlob(stain, radius, alpha, now);
-      ctx.filter = 'none';
-
-      ctx.globalAlpha = alpha * (0.28 + wet * 0.36);
-      ctx.strokeStyle = 'rgba(184, 212, 184, 0.54)';
-      ctx.lineWidth = 0.8 + wet * 2.2;
-      drawIrregularBlobPath(ctx, stain, radius * (0.92 + p * 0.1), now);
-      ctx.stroke();
-
-      ctx.globalAlpha = alpha * 0.35;
-      ctx.globalCompositeOperation = 'screen';
-      const lift = ctx.createRadialGradient(stain.x, stain.y, radius * 0.12, stain.x, stain.y, radius * 0.7);
-      lift.addColorStop(0, 'rgba(218, 230, 196, 0.22)');
-      lift.addColorStop(1, 'rgba(218, 230, 196, 0)');
-      ctx.fillStyle = lift;
-      ctx.beginPath();
-      ctx.ellipse(stain.x, stain.y, radius * 0.42, radius * 0.32, stain.seed, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.globalAlpha = alpha * 0.42;
-      for (let index = 0; index < 7; index += 1) {
-        const angle = stain.seed + index * 1.87;
-        const d = radius * (0.18 + ((index * 37) % 61) / 100);
-        const dotRadius = radius * (0.018 + (index % 4) * 0.011) * (1 - p * 0.42);
-        ctx.beginPath();
-        ctx.fillStyle = index % 2 ? 'rgba(122, 166, 126, 0.34)' : 'rgba(190, 214, 172, 0.26)';
-        ctx.ellipse(
-          stain.x + Math.cos(angle) * d,
-          stain.y + Math.sin(angle * 0.83) * d * 0.72,
-          dotRadius * 1.2,
-          dotRadius,
-          angle,
-          0,
-          Math.PI * 2,
-        );
-        ctx.fill();
-      }
-
-      ctx.restore();
-    };
-
-    const drawPointerRing = () => {
-      if (!pointer.active) return;
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.strokeStyle = 'rgba(248, 248, 238, 0.7)';
-      ctx.lineWidth = 1.25;
-      ctx.beginPath();
-      ctx.arc(pointer.x, pointer.y, 25, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(248, 248, 238, 0.76)';
-      ctx.beginPath();
-      ctx.arc(pointer.x + 36, pointer.y - 12, 3, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    };
-
-    const render = () => {
-      const now = performance.now();
-      ctx.clearRect(0, 0, width, height);
-      for (let index = stains.length - 1; index >= 0; index -= 1) {
-        if (now - stains[index].createdAt > 7200) stains.splice(index, 1);
-      }
-      for (const stain of stains) drawStain(stain, now);
-      drawPointerRing();
-      rafId = requestAnimationFrame(render);
-    };
-
-    resize();
-    render();
-    window.addEventListener('resize', resize);
-    host.addEventListener('pointermove', move, { passive: true });
-    host.addEventListener('pointerdown', down);
-    host.addEventListener('pointerleave', leave);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
-      host.removeEventListener('pointermove', move);
-      host.removeEventListener('pointerdown', down);
-      host.removeEventListener('pointerleave', leave);
-    };
-  }, [hostRef]);
-
-  return <canvas ref={canvasRef} className="water-stain-canvas" data-asset-code="VIS-004" aria-hidden="true" />;
-}
-
-function drawIrregularBlobPath(ctx: CanvasRenderingContext2D, stain: WaterStain, radius: number, now: number) {
-  const sides = 40;
-  ctx.beginPath();
-  for (let index = 0; index <= sides; index += 1) {
-    const angle = (index / sides) * Math.PI * 2;
-    const wobble =
-      1 +
-      Math.sin(angle * 2.0 + stain.seed) * 0.14 +
-      Math.sin(angle * 6.0 + stain.seed * 0.31) * 0.08 +
-      Math.sin(angle * 10.0 + now * 0.0012 + stain.seed) * 0.03;
-    const x = stain.x + Math.cos(angle) * radius * wobble;
-    const y = stain.y + Math.sin(angle) * radius * wobble * (0.78 + stain.force * 0.1);
-    if (index === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-}
-
-function clamp(value: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, value));
-}
-
 function ExperienceCanvas({ progress, view }: { progress: number; view: 'scroll' | 'poem' | 'painting' }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const progressRef = useRef(progress);
   const viewRef = useRef(view);
   const pointerTargetRef = useRef({ x: 0, y: 0 });
   const pointerCurrentRef = useRef({ x: 0, y: 0 });
-  const brushTargetRef = useRef(new THREE.Vector2(0.5, 0.5));
-  const brushCurrentRef = useRef(new THREE.Vector2(0.5, 0.5));
-  const brushLastRef = useRef(new THREE.Vector2(0.5, 0.5));
-  const brushHasPointerRef = useRef(false);
-  const brushDownRef = useRef(false);
 
   useEffect(() => {
     progressRef.current = progress;
@@ -478,14 +226,12 @@ function ExperienceCanvas({ progress, view }: { progress: number; view: 'scroll'
     scene.fog = new THREE.FogExp2(0x050403, 0.045);
     const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 80);
     camera.position.set(0, 0.25, 7);
-    const brushSystem = createBrushSystem();
 
     const planeUniforms = {
       uTime: { value: 0 },
       uProgress: { value: 0 },
       uMode: { value: 0 },
       uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
-      uBrush: { value: brushSystem.texture },
     };
 
     const watercolor = new THREE.Mesh(
@@ -519,7 +265,6 @@ function ExperienceCanvas({ progress, view }: { progress: number; view: 'scroll'
           uniform float uProgress;
           uniform float uMode;
           uniform vec2 uResolution;
-          uniform sampler2D uBrush;
           varying vec2 vUv;
           varying float vWave;
           float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453123); }
@@ -531,36 +276,21 @@ function ExperienceCanvas({ progress, view }: { progress: number; view: 'scroll'
           }
           void main(){
             vec2 uv = vUv;
-            vec4 brush = texture2D(uBrush, uv);
-            float brushMask = smoothstep(0.02, 0.95, brush.r);
-            vec2 brushVelocity = (brush.gb - 0.5) * 2.0;
-            uv += brushVelocity * 0.02 * brushMask;
             float grain = noise(uv * 240.0 + uTime);
             float wash = noise(uv * vec2(3.0, 5.5) + vec2(uTime * .025, -uTime * .012));
-            float brushWash = noise((uv + brushVelocity * 0.08) * vec2(7.0, 9.0) + uTime * 0.08);
             float bloom = smoothstep(.18, .92, wash + uProgress * .34);
-            float wetEdge = smoothstep(.05, .55, brushMask) * (1.0 - smoothstep(.62, .98, brushMask));
-            float drying = smoothstep(.22, .9, 1.0 - brushMask + brushWash * .24);
             vec3 ink = vec3(.018, .015, .013);
             vec3 umber = vec3(.36, .28, .20);
             vec3 moss = vec3(.14, .23, .19);
             vec3 paper = vec3(.77, .70, .60);
             vec3 dusk = vec3(.055, .08, .095);
-            vec3 wetBlue = vec3(.045, .18, .22);
-            vec3 wetGreen = vec3(.10, .28, .25);
-            vec3 dryPaper = vec3(.83, .78, .68);
             vec3 color = mix(ink, dusk, smoothstep(.08,.54,uProgress));
             color = mix(color, moss, bloom * .22);
             color = mix(color, umber, smoothstep(.36,.82,uProgress) * wash * .38);
             color = mix(color, paper, smoothstep(.58,.92,uProgress) * smoothstep(.48,.78, uv.y) * .68);
-            color = mix(color, wetBlue, brushMask * (0.34 + brushWash * .18));
-            color = mix(color, wetGreen, brushMask * .16 * (1.0 - uProgress));
-            color = mix(color, dryPaper, wetEdge * .2 * drying);
-            color += wetEdge * vec3(.075, .12, .105);
-            color -= brushMask * vec3(.018, .03, .026);
             color += (grain - .5) * .075;
             float vignette = smoothstep(.78, .18, distance(uv, vec2(.5)));
-            color *= .58 + vignette * .62 + brushMask * .08;
+            color *= .58 + vignette * .62;
             color = mix(color, vec3(.74,.84,.78), uMode * .18 * bloom);
             gl_FragColor = vec4(color, 1.0);
           }
@@ -611,31 +341,16 @@ function ExperienceCanvas({ progress, view }: { progress: number; view: 'scroll'
       if (event.pointerType === 'touch') return;
       pointerTargetRef.current.x = (event.clientX / window.innerWidth - 0.5) * 2;
       pointerTargetRef.current.y = (event.clientY / window.innerHeight - 0.5) * 2;
-      brushTargetRef.current.set(event.clientX / window.innerWidth, 1 - event.clientY / window.innerHeight);
-      brushHasPointerRef.current = true;
-    };
-
-    const pointerDown = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return;
-      brushDownRef.current = true;
-      brushHasPointerRef.current = true;
-    };
-
-    const pointerUp = () => {
-      brushDownRef.current = false;
     };
 
     const pointerLeave = () => {
       pointerTargetRef.current.x = 0;
       pointerTargetRef.current.y = 0;
-      brushDownRef.current = false;
     };
 
     resize();
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', pointerMove, { passive: true });
-    window.addEventListener('pointerdown', pointerDown);
-    window.addEventListener('pointerup', pointerUp);
     window.addEventListener('pointerleave', pointerLeave);
 
     let frame = 0;
@@ -649,18 +364,6 @@ function ExperienceCanvas({ progress, view }: { progress: number; view: 'scroll'
       const pointer = pointerCurrentRef.current;
       pointer.x += (pointerTargetRef.current.x - pointer.x) * 0.07;
       pointer.y += (pointerTargetRef.current.y - pointer.y) * 0.07;
-      brushCurrentRef.current.lerp(brushTargetRef.current, 0.34);
-      const brushVelocity = new THREE.Vector2().subVectors(brushCurrentRef.current, brushLastRef.current);
-      brushSystem.update(renderer, {
-        active: brushHasPointerRef.current,
-        down: brushDownRef.current,
-        time: elapsed,
-        mouse: brushCurrentRef.current,
-        lastMouse: brushLastRef.current,
-        velocity: brushVelocity,
-      });
-      brushLastRef.current.copy(brushCurrentRef.current);
-      planeUniforms.uBrush.value = brushSystem.texture;
       frame += 1;
 
       planeUniforms.uTime.value = elapsed;
@@ -695,11 +398,8 @@ function ExperienceCanvas({ progress, view }: { progress: number; view: 'scroll'
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', pointerMove);
-      window.removeEventListener('pointerdown', pointerDown);
-      window.removeEventListener('pointerup', pointerUp);
       window.removeEventListener('pointerleave', pointerLeave);
       renderer.dispose();
-      brushSystem.dispose();
       watercolor.geometry.dispose();
       (watercolor.material as THREE.Material).dispose();
       poemPlane.geometry.dispose();
@@ -743,141 +443,6 @@ function createParticles() {
   });
 
   return { points: new THREE.Points(geometry, material), geometry, material };
-}
-
-type BrushUpdate = {
-  active: boolean;
-  down: boolean;
-  time: number;
-  mouse: THREE.Vector2;
-  lastMouse: THREE.Vector2;
-  velocity: THREE.Vector2;
-};
-
-function createBrushSystem() {
-  const size = 512;
-  const options: THREE.RenderTargetOptions = {
-    depthBuffer: false,
-    stencilBuffer: false,
-    minFilter: THREE.LinearFilter,
-    magFilter: THREE.LinearFilter,
-    format: THREE.RGBAFormat,
-    type: THREE.UnsignedByteType,
-  };
-  const targets = [
-    new THREE.WebGLRenderTarget(size, size, options),
-    new THREE.WebGLRenderTarget(size, size, options),
-  ];
-  targets.forEach((target) => {
-    target.texture.name = '鼠标水彩画笔场';
-    target.texture.generateMipmaps = false;
-  });
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const material = new THREE.ShaderMaterial({
-    uniforms: {
-      uPrev: { value: targets[0].texture },
-      uMouse: { value: new THREE.Vector2(-10, -10) },
-      uLastMouse: { value: new THREE.Vector2(-10, -10) },
-      uVelocity: { value: new THREE.Vector2(0, 0) },
-      uTexel: { value: new THREE.Vector2(1 / size, 1 / size) },
-      uRadius: { value: 0.12 },
-      uIntensity: { value: 0 },
-      uDown: { value: 0 },
-      uTime: { value: 0 },
-    },
-    vertexShader: `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = vec4(position.xy, 0.0, 1.0);
-      }
-    `,
-    fragmentShader: `
-      precision highp float;
-      varying vec2 vUv;
-      uniform sampler2D uPrev;
-      uniform vec2 uMouse;
-      uniform vec2 uLastMouse;
-      uniform vec2 uVelocity;
-      uniform vec2 uTexel;
-      uniform float uRadius;
-      uniform float uIntensity;
-      uniform float uDown;
-      uniform float uTime;
-
-      float hash(vec2 p) {
-        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-      }
-
-      float lineDistance(vec2 p, vec2 a, vec2 b) {
-        vec2 pa = p - a;
-        vec2 ba = b - a;
-        float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.00001), 0.0, 1.0);
-        return length(pa - ba * h);
-      }
-
-      void main() {
-        vec4 prev = texture2D(uPrev, vUv);
-        vec4 blur = prev * 0.34;
-        blur += texture2D(uPrev, vUv + vec2(uTexel.x, 0.0)) * 0.13;
-        blur += texture2D(uPrev, vUv - vec2(uTexel.x, 0.0)) * 0.13;
-        blur += texture2D(uPrev, vUv + vec2(0.0, uTexel.y)) * 0.13;
-        blur += texture2D(uPrev, vUv - vec2(0.0, uTexel.y)) * 0.13;
-        blur += texture2D(uPrev, vUv + uTexel) * 0.07;
-        blur += texture2D(uPrev, vUv - uTexel) * 0.07;
-
-        float speed = length(uVelocity);
-        float radius = uRadius * mix(0.9, 1.7, smoothstep(0.0, 0.035, speed)) * mix(1.0, 1.34, uDown);
-        float d = lineDistance(vUv, uLastMouse, uMouse);
-        float stroke = smoothstep(radius, 0.0, d) * uIntensity;
-        float paperNoise = hash(floor((vUv + uTime * 0.002) * 180.0));
-        stroke *= mix(0.72, 1.2, paperNoise);
-
-        vec2 storedVelocity = uVelocity * 20.0;
-        vec3 next = blur.rgb;
-        next.r = max(max(next.r * 0.935 - 0.0025, 0.0), stroke);
-        next.g = mix(next.g * 0.965, clamp(storedVelocity.x * 0.5 + 0.5, 0.0, 1.0), stroke * 0.55);
-        next.b = mix(next.b * 0.965, clamp(storedVelocity.y * 0.5 + 0.5, 0.0, 1.0), stroke * 0.55);
-        gl_FragColor = vec4(next, 1.0);
-      }
-    `,
-  });
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
-  scene.add(mesh);
-
-  let readIndex = 0;
-  let writeIndex = 1;
-
-  return {
-    get texture() {
-      return targets[readIndex].texture;
-    },
-    update(renderer: THREE.WebGLRenderer, state: BrushUpdate) {
-      material.uniforms.uPrev.value = targets[readIndex].texture;
-      material.uniforms.uMouse.value.copy(state.active ? state.mouse : new THREE.Vector2(-10, -10));
-      material.uniforms.uLastMouse.value.copy(state.active ? state.lastMouse : new THREE.Vector2(-10, -10));
-      material.uniforms.uVelocity.value.copy(state.velocity);
-      material.uniforms.uRadius.value = state.down ? 0.13 : 0.088;
-      material.uniforms.uIntensity.value = state.active ? (state.down ? 0.86 : 0.58) : 0;
-      material.uniforms.uDown.value = state.down ? 1 : 0;
-      material.uniforms.uTime.value = state.time;
-
-      renderer.setRenderTarget(targets[writeIndex]);
-      renderer.render(scene, camera);
-      renderer.setRenderTarget(null);
-
-      const nextRead = writeIndex;
-      writeIndex = readIndex;
-      readIndex = nextRead;
-    },
-    dispose() {
-      targets.forEach((target) => target.dispose());
-      mesh.geometry.dispose();
-      material.dispose();
-    },
-  };
 }
 
 function smoothRange(value: number, start: number, end: number) {

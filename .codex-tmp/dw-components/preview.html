@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组件预览库</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0e0e10;
+  --surface: #1a1a1e;
+  --border: rgba(255,255,255,.08);
+  --text: #e8e8e8;
+  --muted: rgba(255,255,255,.4);
+  --accent: #4a9eff;
+  --tag-bg: rgba(74,158,255,.12);
+  --tag-color: #4a9eff;
+  --green: #3ecf8e;
+  --green-bg: rgba(62,207,142,.1);
+}
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+/* ===== layout ===== */
+.layout { display: grid; grid-template-columns: 260px 1fr; height: 100vh; overflow: hidden; }
+
+/* ===== sidebar ===== */
+.sidebar {
+  background: var(--surface); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+.sidebar-header {
+  padding: 20px 18px 16px; border-bottom: 1px solid var(--border);
+}
+.sidebar-header h1 { font-size: 13px; font-weight: 700; letter-spacing: .4px; }
+.sidebar-header p { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+.nav-group { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.nav-group-title {
+  font-size: 10px; font-weight: 600; color: var(--muted);
+  letter-spacing: .8px; padding: 6px 18px; text-transform: uppercase;
+}
+.nav-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 18px; cursor: pointer;
+  transition: background .15s; border-left: 2px solid transparent;
+}
+.nav-item:hover { background: rgba(255,255,255,.04); }
+.nav-item.active { background: rgba(74,158,255,.08); border-left-color: var(--accent); }
+.nav-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0; margin-top: 1px;
+}
+.nav-info { flex: 1; min-width: 0; }
+.nav-name { font-size: 12px; font-weight: 600; line-height: 1.3; }
+.nav-desc { font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 9px; font-weight: 600; letter-spacing: .3px;
+  padding: 2px 6px; border-radius: 4px; margin-top: 4px;
+}
+.tag-blue { background: var(--tag-bg); color: var(--tag-color); }
+.tag-green { background: var(--green-bg); color: var(--green); }
+.tag-amber { background: rgba(255,184,0,.1); color: #ffb800; }
+
+.sidebar-footer {
+  margin-top: auto; padding: 14px 18px;
+  border-top: 1px solid var(--border); font-size: 10px; color: var(--muted);
+}
+.sidebar-footer a { color: var(--accent); text-decoration: none; }
+.sidebar-footer a:hover { text-decoration: underline; }
+
+/* ===== main area ===== */
+.main { display: flex; flex-direction: column; overflow: hidden; }
+
+.main-header {
+  padding: 16px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.main-header-left h2 { font-size: 15px; font-weight: 700; }
+.main-header-left p { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.main-header-right { display: flex; gap: 8px; align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; padding: 6px 12px;
+  border-radius: 6px; border: none; cursor: pointer;
+  text-decoration: none; transition: opacity .15s;
+}
+.btn:hover { opacity: .8; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-ghost { background: rgba(255,255,255,.08); color: var(--text); }
+
+/* ===== iframe wrapper ===== */
+.preview-area { flex: 1; overflow: hidden; position: relative; }
+.iframe-wrap { width: 100%; height: 100%; }
+.iframe-wrap iframe { width: 100%; height: 100%; border: none; background: #e9e6e2; }
+
+/* ===== meta strip at bottom ===== */
+.meta-strip {
+  border-top: 1px solid var(--border); padding: 10px 24px;
+  display: flex; align-items: center; gap: 16px; flex-shrink: 0;
+  background: var(--surface);
+}
+.meta-item { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--muted); }
+.meta-dot { width: 6px; height: 6px; border-radius: 50%; }
+.meta-dot.green { background: var(--green); }
+.meta-dot.blue { background: var(--accent); }
+.meta-dot.amber { background: #ffb800; }
+.meta-value { color: var(--text); font-weight: 600; }
+.meta-sep { width: 1px; height: 14px; background: var(--border); }
+
+/* ===== loading overlay ===== */
+.loading-overlay {
+  position: absolute; inset: 0; background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; pointer-events: none; transition: opacity .4s;
+}
+.loading-overlay.hidden { opacity: 0; }
+.spinner {
+  width: 28px; height: 28px; border: 2px solid rgba(255,255,255,.1);
+  border-top-color: var(--accent); border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-overlay p { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>组件预览库</h1>
+      <p>David Whyte Experience 拆解组件，点击左侧切换预览</p>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">原版体验</div>
+
+      <div class="nav-item active" onclick="loadPage(this,'index.html','原版完整体验','基于原始 app.js + 所有资产，包含水彩画布、墨水流体、自定义光标、诗歌文字、音效','index.html')">
+        <div class="nav-icon" style="background:rgba(42,35,28,.3)">🎨</div>
+        <div class="nav-info">
+          <div class="nav-name">原版完整体验</div>
+          <div class="nav-desc">水彩 + 流体 + 光标 + 诗歌</div>
+          <div><span class="tag tag-amber">WebGL</span> <span class="tag tag-green">Three.js</span> <span class="tag tag-blue">GSAP</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">独立组件（轻量版）</div>
+
+      <div class="nav-item" onclick="loadPage(this,'cursor-fluid-component.html','光标 + 流体墨水','原版 WebGL 引擎，效果与主站完全一致，非效果相关 UI 元素隐藏，3 个开关 + 5 个滑块实时调节','cursor-fluid-component.html')">
+        <div class="nav-icon" style="background:rgba(74,158,255,.15)">✦</div>
+        <div class="nav-info">
+          <div class="nav-name">光标 + 流体墨水</div>
+          <div class="nav-desc">原版 WebGL · 效果完全等同</div>
+          <div><span class="tag tag-amber">WebGL</span> <span class="tag tag-green">Three.js</span></div>
+        </div>
+      </div>
+
+      <div class="nav-item" onclick="loadPage(this,'cursor-fluid-bg.html','光标 + 流体 + 自定义背景','原版 WebGL 引擎 + 独立背景图层（z-index:2），支持 URL 换图、底色、模糊、亮度调节','cursor-fluid-bg.html')">
+        <div class="nav-icon" style="background:rgba(62,207,142,.12)">🖼</div>
+        <div class="nav-info">
+          <div class="nav-name">光标 + 流体 + 背景</div>
+          <div class="nav-desc">原版 WebGL + 自定义背景图 URL</div>
+          <div><span class="tag tag-amber">WebGL</span> <span class="tag tag-blue">背景层</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-title">原版封装组件</div>
+
+      <div class="nav-item" onclick="loadPage(this,'cursor-fluid-demo.html','cursor-fluid.js — 真实接入示例','原版 WebGL 引擎封装：水彩画布 + 流体粒子 + 自定义光标，3 行代码接入任意页面','cursor-fluid-demo.html')">
+        <div class="nav-icon" style="background:rgba(255,184,0,.12)">📦</div>
+        <div class="nav-info">
+          <div class="nav-name">cursor-fluid.js 接入示例</div>
+          <div class="nav-desc">原版 WebGL · 3 行接入</div>
+          <div><span class="tag tag-amber">Three.js</span> <span class="tag tag-blue">GSAP</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      源自 <a href="https://davidwhyte.com/experience/" target="_blank">davidwhyte.com/experience</a><br>
+      Awwwards Site of the Month
+    </div>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <main class="main">
+    <div class="main-header">
+      <div class="main-header-left">
+        <h2 id="previewTitle">原版完整体验</h2>
+        <p id="previewDesc">基于原始 app.js + 所有资产，包含水彩画布、墨水流体、自定义光标、诗歌文字、音效</p>
+      </div>
+      <div class="main-header-right">
+        <a id="openBtn" href="index.html" target="_blank" class="btn btn-ghost">↗ 新标签打开</a>
+        <button class="btn btn-ghost" onclick="reloadFrame()">↺ 刷新</button>
+      </div>
+    </div>
+
+    <div class="preview-area">
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>加载中...</p>
+      </div>
+      <div class="iframe-wrap">
+        <iframe id="previewFrame" src="index.html" onload="frameLoaded()"></iframe>
+      </div>
+    </div>
+
+    <div class="meta-strip">
+      <div class="meta-item">
+        <div class="meta-dot green"></div>
+        <span>当前文件</span>
+        <span class="meta-value" id="metaFile">index.html</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <div class="meta-dot blue"></div>
+        <span>服务</span>
+        <span class="meta-value">http://127.0.0.1:8090</span>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">
+        <div class="meta-dot amber"></div>
+        <span>Aone Pages</span>
+        <a href="https://zujianfuyon.io.alibaba-inc.com" target="_blank" class="meta-value" style="color:var(--accent);text-decoration:none">zujianfuyon.io.alibaba-inc.com ↗</a>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+var currentFile = 'index.html';
+
+function loadPage(el, file, title, desc, href) {
+  // update active state
+  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
+  el.classList.add('active');
+
+  // update header
+  document.getElementById('previewTitle').textContent = title;
+  document.getElementById('previewDesc').textContent = desc;
+  document.getElementById('openBtn').href = href;
+  document.getElementById('metaFile').textContent = file;
+  currentFile = file;
+
+  // show loading, switch iframe
+  document.getElementById('loadingOverlay').classList.remove('hidden');
+  document.getElementById('previewFrame').src = file;
+}
+
+function frameLoaded() {
+  document.getElementById('loadingOverlay').classList.add('hidden');
+}
+
+function reloadFrame() {
+  document.getElementById('loadingOverlay').classList.remove('hidden');
+  var f = document.getElementById('previewFrame');
+  f.src = f.src;
+}
+</script>
+</body>
+</html>

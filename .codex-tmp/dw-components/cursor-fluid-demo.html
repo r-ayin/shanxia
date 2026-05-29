@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cursor-fluid 接入示例</title>
+<style>
+/* ── 这是你自己的页面样式，与组件无关 ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+body { font-family: Georgia, 'Times New Roman', serif; background: #f0ede8; color: #2a2a2a; }
+
+.page-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 48px; display: flex; align-items: center; justify-content: space-between;
+  background: rgba(240,237,232,.85); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.page-header .brand { font-size: 18px; font-weight: 400; letter-spacing: .04em; }
+.page-header nav a {
+  font-size: 13px; color: #555; text-decoration: none; margin-left: 28px;
+  transition: color .2s;
+}
+.page-header nav a:hover { color: #111; }
+
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 120px 48px 80px; text-align: center; position: relative; z-index: 5;
+}
+.hero-eyebrow { font-size: 12px; letter-spacing: .15em; color: #999; text-transform: uppercase; margin-bottom: 24px; }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 4.8rem); font-weight: 300; line-height: 1.15; letter-spacing: -.01em; max-width: 800px; }
+.hero h1 em { font-style: italic; color: #6b5b4e; }
+.hero p { font-size: 1.1rem; color: #777; max-width: 480px; line-height: 1.8; margin-top: 24px; }
+.hero-cta { margin-top: 40px; display: flex; gap: 16px; align-items: center; }
+.btn-primary {
+  background: #2a2a2a; color: #fff; border: none; padding: 14px 32px;
+  font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  cursor: none; transition: background .2s;
+}
+.btn-primary:hover { background: #444; }
+.btn-ghost {
+  background: transparent; color: #2a2a2a; border: 1px solid rgba(0,0,0,.2);
+  padding: 14px 32px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  cursor: none; transition: border-color .2s;
+}
+.btn-ghost:hover { border-color: #2a2a2a; }
+
+.section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 5; }
+.section-title { font-size: 2rem; font-weight: 300; margin-bottom: 48px; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; }
+.card {
+  background: rgba(255,255,255,.5); padding: 40px 32px;
+  border: 1px solid rgba(0,0,0,.06); backdrop-filter: blur(4px);
+}
+.card-num { font-size: 11px; color: #bbb; letter-spacing: .1em; margin-bottom: 16px; }
+.card h3 { font-size: 1.2rem; font-weight: 400; margin-bottom: 12px; }
+.card p { font-size: .9rem; color: #888; line-height: 1.7; }
+
+/* ── 右下角控制面板（演示用） ── */
+.demo-panel {
+  position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+  background: rgba(20,20,20,.95); color: #e8e8e8;
+  font: 11px/1.6 'SF Mono', monospace; border-radius: 10px;
+  min-width: 220px; backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(0,0,0,.4);
+}
+.demo-panel-header {
+  padding: 10px 14px; font-weight: 700; font-size: 10px;
+  letter-spacing: .5px; border-bottom: 1px solid rgba(255,255,255,.08);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.demo-panel-body { padding: 8px 14px 14px; }
+.dp-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+.dp-row label { font-size: 10px; opacity: .7; }
+.dp-toggle { position: relative; width: 30px; height: 16px; }
+.dp-toggle input { opacity: 0; width: 0; height: 0; }
+.dp-toggle .sl { position: absolute; inset: 0; background: rgba(255,255,255,.15); border-radius: 8px; transition: .2s; }
+.dp-toggle .sl:before { content:''; position:absolute; width:12px; height:12px; left:2px; bottom:2px; background:#fff; border-radius:50%; transition:.2s; }
+.dp-toggle input:checked + .sl { background: #4a9eff; }
+.dp-toggle input:checked + .sl:before { transform: translateX(14px); }
+.dp-sep { height: 1px; background: rgba(255,255,255,.08); margin: 6px 0; }
+.dp-bg-btns { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.dp-bg-btn {
+  font-size: 10px; padding: 3px 8px; border-radius: 4px; border: none;
+  cursor: pointer; font-family: inherit; transition: opacity .15s;
+}
+.dp-bg-btn:hover { opacity: .8; }
+</style>
+</head>
+<body>
+
+<!-- ── 你自己的页面内容 ── -->
+<header class="page-header">
+  <div class="brand">Studio Minimal</div>
+  <nav>
+    <a href="#" data-hover="1">Work</a>
+    <a href="#" data-hover="1">About</a>
+    <a href="#" data-hover="1">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Creative Studio</div>
+  <h1>Design that <em>moves</em><br>with purpose</h1>
+  <p>We craft digital experiences that blend poetry with precision. Every pixel tells a story.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" data-hover="1">View Work</button>
+    <button class="btn-ghost" data-hover="1">Learn More</button>
+  </div>
+</section>
+
+<div class="section">
+  <h2 class="section-title">What we do</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-num">01</div>
+      <h3>Brand Identity</h3>
+      <p>Visual systems that carry meaning across every touchpoint, from mark to motion.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">02</div>
+      <h3>Digital Experiences</h3>
+      <p>Interactive work that responds to the human behind the screen, not just the click.</p>
+    </div>
+    <div class="card">
+      <div class="card-num">03</div>
+      <h3>Creative Direction</h3>
+      <p>Strategy and vision for campaigns, launches, and moments that need to land.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── 演示控制面板 ── -->
+<div class="demo-panel">
+  <div class="demo-panel-header">
+    <span>CursorFluid 控制</span>
+    <span style="opacity:.4;font-size:9px">LIVE</span>
+  </div>
+  <div class="demo-panel-body">
+    <div class="dp-row">
+      <label>水彩画布</label>
+      <label class="dp-toggle"><input type="checkbox" checked onchange="CursorFluid.toggle('watercolor',this.checked)"><span class="sl"></span></label>
+    </div>
+    <div class="dp-row">
+      <label>自定义光标</label>
+      <label class="dp-toggle"><input type="checkbox" checked onchange="CursorFluid.toggle('cursor',this.checked)"><span class="sl"></span></label>
+    </div>
+    <div class="dp-row">
+      <label>流体粒子</label>
+      <label class="dp-toggle"><input type="checkbox" checked onchange="CursorFluid.toggle('fluid',this.checked)"><span class="sl"></span></label>
+    </div>
+    <div class="dp-sep"></div>
+    <div style="font-size:10px;opacity:.5;margin-bottom:4px">背景替换</div>
+    <div class="dp-bg-btns">
+      <button class="dp-bg-btn" style="background:#2a1f14;color:#fff" onclick="CursorFluid.setBackground(null)">原版水彩</button>
+      <button class="dp-bg-btn" style="background:#0f172a;color:#7dd3fc" onclick="CursorFluid.setBackground('#0f172a')">深蓝夜</button>
+      <button class="dp-bg-btn" style="background:#1c1917;color:#d6d3d1" onclick="CursorFluid.setBackground('#1c1917')">墨黑</button>
+      <button class="dp-bg-btn" style="background:#f1f5f9;color:#334155" onclick="CursorFluid.setBackground('#f1f5f9')">纸白</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     接入只需以下 3 行
+     ════════════════════════════════════════════════ -->
+<script src="cursor-fluid.js"></script>
+<script>
+  CursorFluid.init({
+    watercolor: true,   // 开启水彩画布
+    cursor:     true,   // 开启自定义光标
+    fluid:      true,   // 开启流体粒子
+    background: null,   // null = 原版水彩背景
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>前端组件库全量索引 — 组件复用手册</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#e2e8f0}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:9999px;font-size:12px;font-weight:600}
+  .nav-link{color:#94a3b8;text-decoration:none;padding:8px 16px;border-radius:8px;transition:all .2s}
+  .nav-link:hover,.nav-link.active{color:#f8fafc;background:#334155}
+  a{color:#38bdf8;text-decoration:none}a:hover{text-decoration:underline}
+</style>
+</head>
+<body class="min-h-screen">
+
+<header class="border-b border-slate-700 px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-white">前端组件库全量索引</h1>
+    <span class="text-sm text-slate-400">覆盖 15+ 主流组件库 · 按功能分类 · 可在线预览</span>
+  </div>
+</header>
+
+<div class="max-w-7xl mx-auto flex gap-6 p-6">
+  <!-- 左侧导航 -->
+  <nav class="w-56 flex-shrink-0 space-y-1 sticky top-6 self-start">
+    <a class="nav-link block" href="pages/01-layout.html">📐 布局</a>
+    <a class="nav-link block" href="pages/02-navigation.html">🧭 导航</a>
+    <a class="nav-link block" href="pages/03-data-entry.html">📝 数据录入</a>
+    <a class="nav-link block" href="pages/04-data-display.html">📊 数据展示</a>
+    <a class="nav-link block" href="pages/05-feedback.html">💬 反馈</a>
+    <a class="nav-link block" href="pages/06-charts.html">📈 图表</a>
+    <a class="nav-link block" href="pages/07-animation.html">✨ 动效</a>
+    <a class="nav-link block" href="pages/08-rich-text.html">📄 富文本</a>
+    <a class="nav-link block" href="pages/09-drag-drop.html">🖱️ 拖拽</a>
+    <a class="nav-link block" href="pages/10-misc.html">🔧 其他</a>
+    <hr class="border-slate-700 my-3">
+    <a class="nav-link block" href="pages/libs-overview.html">📚 组件库总览</a>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="flex-1">
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold text-white mb-4">组件库一览</h2>
+      <div class="grid grid-cols-3 gap-4">
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">shadcn/ui</span>
+            <span class="badge bg-green-900 text-green-300">React</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">复制粘贴式组件库，基于 Radix + Tailwind，代码完全可控。★82k+</p>
+          <a href="https://ui.shadcn.com" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">Ant Design</span>
+            <span class="badge bg-blue-900 text-blue-300">React</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">蚂蚁出品企业级 UI 库，100+ 组件，中后台首选。★93k+</p>
+          <a href="https://ant.design" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">MUI</span>
+            <span class="badge bg-blue-900 text-blue-300">React</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">Material Design 组件库，npm 周下载 450万+。★97k+</p>
+          <a href="https://mui.com" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">Element Plus</span>
+            <span class="badge bg-emerald-900 text-emerald-300">Vue</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">饿了么出品，Vue 3 中后台标配。★28k+</p>
+          <a href="https://element-plus.org" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">Naive UI</span>
+            <span class="badge bg-emerald-900 text-emerald-300">Vue</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">纯 TS 编写，JSON 主题配置，组件干净。★16k+</p>
+          <a href="https://naiveui.com" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">Chakra UI</span>
+            <span class="badge bg-blue-900 text-blue-300">React</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">无障碍优先，API 简洁，主题系统强。★38k+</p>
+          <a href="https://chakra-ui.com" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">Mantine</span>
+            <span class="badge bg-blue-900 text-blue-300">React</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">100+ 组件 + 50+ hooks，暗色模式原生支持。★27k+</p>
+          <a href="https://mantine.dev" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">HeroUI</span>
+            <span class="badge bg-blue-900 text-blue-300">React</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">原 NextUI，美观现代，动效丰富。★23k+</p>
+          <a href="https://heroui.com" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">DaisyUI</span>
+            <span class="badge bg-purple-900 text-purple-300">通用</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">Tailwind CSS 组件库，纯 class 实现，框架无关。★35k+</p>
+          <a href="https://daisyui.com" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">Magic UI</span>
+            <span class="badge bg-green-900 text-green-300">React</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">专注动效组件（动画按钮、渐变卡片、粒子），配合 shadcn 使用。</p>
+          <a href="https://magicui.design" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">Aceternity UI</span>
+            <span class="badge bg-green-900 text-green-300">React</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">酷炫 3D/动效组件（Spotlight、3D卡片、打字机），适合落地页。</p>
+          <a href="https://ui.aceternity.com" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">Tremor</span>
+            <span class="badge bg-green-900 text-green-300">React</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">专注 Dashboard 数据可视化组件（图表、KPI、统计面板）。</p>
+          <a href="https://tremor.so" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">Arco Design</span>
+            <span class="badge bg-yellow-900 text-yellow-300">React/Vue</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">字节跳动出品，配套设计工具链 + 代码生成器。</p>
+          <a href="https://arco.design" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">TDesign</span>
+            <span class="badge bg-yellow-900 text-yellow-300">多框架</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">腾讯出品，多技术栈统一设计语言（React/Vue/小程序）。</p>
+          <a href="https://tdesign.tencent.com" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg font-bold text-white">Vuetify</span>
+            <span class="badge bg-emerald-900 text-emerald-300">Vue</span>
+          </div>
+          <p class="text-sm text-slate-400 mb-2">Material Design Vue 框架，功能最全。★40k+</p>
+          <a href="https://vuetifyjs.com" target="_blank" class="text-xs">官网 →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-semibold text-white mb-4">按功能分类浏览</h2>
+      <div class="grid grid-cols-2 gap-4">
+        <a href="pages/01-layout.html" class="card p-5 block">
+          <h3 class="text-lg font-bold text-white mb-1">📐 布局组件</h3>
+          <p class="text-sm text-slate-400">容器、栅格、分割线、间距、弹性布局</p>
+        </a>
+        <a href="pages/02-navigation.html" class="card p-5 block">
+          <h3 class="text-lg font-bold text-white mb-1">🧭 导航组件</h3>
+          <p class="text-sm text-slate-400">菜单、面包屑、分页、标签页、步骤条、侧边栏</p>
+        </a>
+        <a href="pages/03-data-entry.html" class="card p-5 block">
+          <h3 class="text-lg font-bold text-white mb-1">📝 数据录入</h3>
+          <p class="text-sm text-slate-400">按钮、输入框、选择器、开关、日期选择、上传</p>
+        </a>
+        <a href="pages/04-data-display.html" class="card p-5 block">
+          <h3 class="text-lg font-bold text-white mb-1">📊 数据展示</h3>
+          <p class="text-sm text-slate-400">表格、卡片、列表、标签、徽章、折叠面板、时间线</p>
+        </a>
+        <a href="pages/05-feedback.html" class="card p-5 block">
+          <h3 class="text-lg font-bold text-white mb-1">💬 反馈组件</h3>
+          <p class="text-sm text-slate-400">对话框、抽屉、消息提示、通知、进度条、骨架屏</p>
+        </a>
+        <a href="pages/06-charts.html" class="card p-5 block">
+          <h3 class="text-lg font-bold text-white mb-1">📈 图表组件</h3>
+          <p class="text-sm text-slate-400">折线图、柱状图、饼图、面积图、KPI 卡片</p>
+        </a>
+        <a href="pages/07-animation.html" class="card p-5 block">
+          <h3 class="text-lg font-bold text-white mb-1">✨ 动效组件</h3>
+          <p class="text-sm text-slate-400">动画按钮、渐变效果、打字机、3D 卡片、聚光灯</p>
+        </a>
+        <a href="pages/08-rich-text.html" class="card p-5 block">
+          <h3 class="text-lg font-bold text-white mb-1">📄 富文本</h3>
+          <p class="text-sm text-slate-400">富文本编辑器、Markdown 编辑器、代码编辑器</p>
+        </a>
+        <a href="pages/09-drag-drop.html" class="card p-5 block">
+          <h3 class="text-lg font-bold text-white mb-1">🖱️ 拖拽组件</h3>
+          <p class="text-sm text-slate-400">拖拽排序、拖拽布局、拖拽上传</p>
+        </a>
+        <a href="pages/10-misc.html" class="card p-5 block">
+          <h3 class="text-lg font-bold text-white mb-1">🔧 其他组件</h3>
+          <p class="text-sm text-slate-400">工具提示、弹出框、右键菜单、虚拟滚动、命令面板</p>
+        </a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="border-t border-slate-700 px-6 py-4 mt-10 text-center text-sm text-slate-500">
+  前端组件库全量索引 · 覆盖 shadcn/ui · Ant Design · MUI · Element Plus · Naive UI · Chakra · Mantine · HeroUI · DaisyUI · Magic UI · Aceternity UI · Tremor · Arco Design · TDesign · Vuetify 等 15+ 库
+</footer>
+
+</body>
+</html>

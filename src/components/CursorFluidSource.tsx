@@ -33,8 +33,7 @@ export function CursorFluidSource() {
       root?.setAttribute('aria-hidden', 'true');
       root?.setAttribute('data-asset-code', 'VIS-004');
       canvas?.setAttribute('data-asset-code', 'VIS-004');
-      if (hoverText) hoverText.textContent = '查看文字';
-
+      if (hoverText) hoverText.textContent = '\u67e5\u770b\u6587\u5b57';
       window.CursorFluid?.setCursorColor?.('rgba(72, 68, 60, 0.94)');
       window.CursorFluid?.setFluidSize?.(1.05);
       window.CursorFluid?.setFluidRange?.(1.28);

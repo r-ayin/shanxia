@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>光标 + 流体墨水 + 自定义背景</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#header, #menu-mobile { display: none !important; }
+.loader-experience  { display: none !important; }
+.xp-text-w          { display: none !important; }
+.xp-scrollToExplore { display: none !important; }
+.xp-fulltext        { display: none !important; }
+.xp-fullpaint-btn,
+.xp-poem-btn        { display: none !important; }
+.sound              { display: none !important; }
+.advantages-section { display: none !important; }
+
+/* 背景层：在水彩画布(z:0)之上、演示内容(z:5)之下 */
+#bgLayer {
+  position: fixed; inset: 0; z-index: 2;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+
+/* 演示内容层 */
+.demo-layer {
+  position: fixed; inset: 0; z-index: 5;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1.5rem; pointer-events: none;
+}
+.demo-layer h1 {
+  font-family: 'Canela Text', Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300;
+  color: #2a1f14; letter-spacing: .02em;
+  text-shadow: 0 1px 4px rgba(255,255,255,.4);
+}
+.demo-layer p {
+  font-family: Roobert, sans-serif;
+  font-size: 1rem; color: #5a4a3a;
+  max-width: 440px; text-align: center; line-height: 1.8;
+}
+.demo-card {
+  pointer-events: all;
+  padding: 1.4rem 2.4rem;
+  border: 1px solid rgba(0,0,0,.1); border-radius: 6px;
+  background: rgba(255,255,255,.22); backdrop-filter: blur(6px);
+  font-family: Roobert, sans-serif; font-size: .9rem; color: #5a4a3a;
+}
+</style>
+</head>
+<body
+  class="wp-singular page-template page-template-unsubscribed page-template-unsubscribed-php page page-id-558 wp-theme-davidwhyte theme-davidwhyte woocommerce-no-js"
+  data-component="MobileResize"
+>
+
+<header id="header" data-component="Header" class="with-banner" data-scroll-direction="-1">
+  <div class="banner"><div class="banner-text"></div></div>
+  <div class="logo"><a href="/"></a></div>
+  <div class="menu"></div><div class="cart"></div>
+  <button class="menu-mobile-btn"></button>
+</header>
+<div id="menu-mobile" data-component="MenuMobile">
+  <div class="cart"></div>
+</div>
+
+<!-- 自定义背景层（叠在水彩画布之上，可独立控制） -->
+<div id="bgLayer"></div>
+
+<div id="root" class="constent lang-en_US">
+<section class="page unsubscribed-page"
+  data-component="WatercolorExperience"
+  data-header="dark"
+  data-header-props="companion">
+
+  <div class="cursor-w hide-mobile hide-tablet loading" data-component="Cursor" data-fixed>
+    <svg class="cursor outer-circle" fill="none" viewBox="0 0 34 34" width="95" height="95">
+      <ellipse class="out-circle circle" rx="16" ry="16" cx="17" cy="17"/>
+    </svg>
+    <svg class="cursor inner-circle" fill="none" viewBox="0 0 34 34" width="95" height="95">
+      <ellipse class="in-circle circle"      rx="1.2" ry="1.2" cx="17" cy="17" stroke-width="0"/>
+      <ellipse class="in-circle-down circle" rx="1.2" ry="1.2" cx="17" cy="17" stroke-width="0"/>
+    </svg>
+    <div class="hover-text"><p><span>See the poems</span></p></div>
+  </div>
+
+  <div class="loader-experience" data-fixed data-component="LoaderExperience">
+    <div class="center-wrapper">
+      <div class="middle-w center"><p class="loading-text center">Loading</p></div>
+      <p class="enter-description center"></p>
+    </div>
+  </div>
+
+  <canvas class="xp-canvas"></canvas>
+
+  <div class="xp-assets" style="visibility:hidden;position:absolute;pointer-events:none">
+    <video class="xp-videoTexture-base" muted loop crossOrigin="anonymous" playsinline style="display:none"></video>
+    <video class="xp-videoTexture-over"  muted loop crossOrigin="anonymous" playsinline style="display:none"></video>
+    <audio class="loop-main"      preload="none" loop><source src="wp-content/themes/davidwhyte/resources/assets/xp/sounds/loop-main.mp3"      type="audio/mpeg"></audio>
+    <audio class="loop-poem"      preload="none" loop><source src="wp-content/themes/davidwhyte/resources/assets/xp/sounds/loop-poem.mp3"      type="audio/mpeg"></audio>
+    <audio class="loop-painting"  preload="none" loop><source src="wp-content/themes/davidwhyte/resources/assets/xp/sounds/loop-painting.mp3"  type="audio/mpeg"></audio>
+    <audio class="over-cta-back"     preload="none"><source src="wp-content/themes/davidwhyte/resources/assets/xp/sounds/over-cta-back.mp3"     type="audio/mpeg"></audio>
+    <audio class="over-cta-painting" preload="none"><source src="wp-content/themes/davidwhyte/resources/assets/xp/sounds/over-cta-painting.mp3" type="audio/mpeg"></audio>
+  </div>
+
+  <section class="xp-section" data-hover="2">
+    <button class="xp-btn xp-fullpaint-btn"><span>Back</span></button>
+    <button class="xp-btn xp-poem-btn"><span>Back</span></button>
+    <div class="xp-text-w">
+      <div class="xp-text-sizer">
+        <div class="xp-text" data-section="0"><div class="line-break"></div></div>
+      </div>
+    </div>
+    <button class="xp-scrollToExplore hidden"><span>Scroll to explore</span></button>
+    <div class="xp-fulltext"></div>
+    <div class="sound hidden is-off"></div>
+  </section>
+
+  <section class="advantages-section" data-component="Advantages"></section>
+
+</section>
+</div>
+
+<div class="demo-layer">
+  <h1>光标 + 流体 + 自定义背景</h1>
+  <p>通过控制面板输入图片 URL 替换背景，水彩流体效果叠加在背景之上。</p>
+  <div class="demo-card" data-hover="1">悬停此处查看光标 hover 状态</div>
+</div>
+
+<script src="app.js"></script>
+
+<!-- 背景层控制逻辑 -->
+<script>
+var BgLayer = (function() {
+  var el = document.getElementById('bgLayer');
+  var _blur = 0, _brightness = 1;
+  function _filter() {
+    var f = [];
+    if (_blur) f.push('blur('+_blur+'px)');
+    if (_brightness !== 1) f.push('brightness('+_brightness+')');
+    el.style.filter = f.length ? f.join(' ') : '';
+  }
+  return {
+    setUrl:        function(u) { el.style.backgroundImage = u ? 'url('+u+')' : ''; },
+    setColor:      function(c) { el.style.backgroundColor = c; },
+    setOpacity:    function(v) { el.style.opacity = v; },
+    setBlur:       function(v) { _blur = +v; _filter(); },
+    setBrightness: function(v) { _brightness = +v; _filter(); },
+    toggle:        function(on){ el.style.display = on ? '' : 'none'; }
+  };
+})();
+</script>
+
+<!-- 控制面板 -->
+<style>
+.ctrl-panel{position:fixed;right:16px;bottom:16px;z-index:99999;background:rgba(24,24,24,.92);color:#e8e8e8;font:12px/1.6 'SF Mono','Menlo',monospace;border-radius:10px;min-width:240px;backdrop-filter:blur(12px);box-shadow:0 4px 24px rgba(0,0,0,.35);user-select:none;overflow:hidden;max-height:90vh;overflow-y:auto}
+.ctrl-panel.collapsed .ctrl-body{display:none}
+.ctrl-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08)}
+.ctrl-header:hover{background:rgba(255,255,255,.04)}
+.ctrl-header h3{margin:0;font-size:11px;font-weight:600;letter-spacing:.5px}
+.ctrl-header .arrow{font-size:10px;opacity:.5;transition:transform .2s}
+.ctrl-panel.collapsed .ctrl-header .arrow{transform:rotate(180deg)}
+.ctrl-body{padding:6px 14px 14px}
+.ctrl-section{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)}
+.ctrl-section:first-child{margin-top:0;padding-top:0;border-top:none}
+.ctrl-section-title{font-size:10px;font-weight:600;opacity:.4;letter-spacing:.8px;margin-bottom:6px}
+.ctrl-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0}
+.ctrl-row label{font-size:11px;opacity:.8;flex:1}
+.ctrl-toggle{position:relative;width:34px;height:18px;cursor:pointer;flex-shrink:0}
+.ctrl-toggle input{opacity:0;width:0;height:0}
+.ctrl-toggle .slider{position:absolute;inset:0;background:rgba(255,255,255,.15);border-radius:9px;transition:background .2s}
+.ctrl-toggle .slider:before{content:'';position:absolute;width:14px;height:14px;left:2px;bottom:2px;background:#fff;border-radius:50%;transition:transform .2s}
+.ctrl-toggle input:checked+.slider{background:#4a9eff}
+.ctrl-toggle input:checked+.slider:before{transform:translateX(16px)}
+.ctrl-slider-row{padding:4px 0}
+.ctrl-slider-row .ctrl-slider-label{display:flex;justify-content:space-between;align-items:center;font-size:11px;opacity:.8;margin-bottom:3px}
+.ctrl-slider-row .ctrl-slider-val{font-size:10px;opacity:.5;font-variant-numeric:tabular-nums}
+.ctrl-slider-row input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:rgba(255,255,255,.15);border-radius:2px;outline:none}
+.ctrl-slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:#4a9eff;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.9)}
+.ctrl-input-row{padding:4px 0}
+.ctrl-input-label{font-size:11px;opacity:.8;margin-bottom:4px}
+.ctrl-input-group{display:flex;gap:6px}
+.ctrl-input-group input[type=text]{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:4px;color:#e8e8e8;font:11px/1.4 'SF Mono',monospace;padding:5px 8px;outline:none}
+.ctrl-input-group input[type=text]:focus{border-color:#4a9eff}
+.ctrl-input-group input[type=text]::placeholder{color:rgba(255,255,255,.25)}
+.ctrl-input-group button{background:#4a9eff;color:#fff;border:none;border-radius:4px;padding:5px 10px;font-size:11px;cursor:pointer}
+.ctrl-input-group input[type=color]{width:28px;height:26px;border:1px solid rgba(255,255,255,.15);border-radius:4px;background:transparent;padding:1px;cursor:pointer}
+</style>
+
+<div class="ctrl-panel" id="ctrlPanel">
+  <div class="ctrl-header" onclick="document.getElementById('ctrlPanel').classList.toggle('collapsed')">
+    <h3>组件控制</h3><span class="arrow">▼</span>
+  </div>
+  <div class="ctrl-body">
+    <div class="ctrl-section">
+      <div class="ctrl-section-title">显示开关</div>
+      <div class="ctrl-row"><label>水彩画布</label><label class="ctrl-toggle"><input type="checkbox" checked onchange="document.querySelector('.xp-canvas').style.display=this.checked?'':'none'"><span class="slider"></span></label></div>
+      <div class="ctrl-row"><label>自定义光标</label><label class="ctrl-toggle"><input type="checkbox" checked onchange="document.querySelector('.cursor-w').style.display=this.checked?'':'none'"><span class="slider"></span></label></div>
+      <div class="ctrl-row"><label>背景图层</label><label class="ctrl-toggle"><input type="checkbox" checked onchange="BgLayer.toggle(this.checked)"><span class="slider"></span></label></div>
+    </div>
+    <div class="ctrl-section">
+      <div class="ctrl-section-title">背景设置</div>
+      <div class="ctrl-input-row">
+        <div class="ctrl-input-label">图片 URL</div>
+        <div class="ctrl-input-group">
+          <input type="text" id="bgUrl" placeholder="https://example.com/bg.jpg">
+          <button onclick="BgLayer.setUrl(document.getElementById('bgUrl').value)">应用</button>
+        </div>
+      </div>
+      <div class="ctrl-input-row" style="margin-top:6px">
+        <div class="ctrl-input-label">底色</div>
+        <div class="ctrl-input-group">
+          <input type="color" value="#e9e6e2" oninput="BgLayer.setColor(this.value)">
+          <input type="text"  value="#e9e6e2" placeholder="#e9e6e2" oninput="BgLayer.setColor(this.value)">
+        </div>
+      </div>
+      <div class="ctrl-slider-row">
+        <div class="ctrl-slider-label"><span>不透明度</span><span class="ctrl-slider-val" id="vBO">100%</span></div>
+        <input type="range" min="0" max="100" value="100" oninput="BgLayer.setOpacity(this.value/100);document.getElementById('vBO').textContent=this.value+'%'">
+      </div>
+      <div class="ctrl-slider-row">
+        <div class="ctrl-slider-label"><span>模糊</span><span class="ctrl-slider-val" id="vBB">0px</span></div>
+        <input type="range" min="0" max="30" value="0" oninput="BgLayer.setBlur(this.value);document.getElementById('vBB').textContent=this.value+'px'">
+      </div>
+      <div class="ctrl-slider-row">
+        <div class="ctrl-slider-label"><span>亮度</span><span class="ctrl-slider-val" id="vBBr">100%</span></div>
+        <input type="range" min="20" max="200" value="100" oninput="BgLayer.setBrightness(this.value/100);document.getElementById('vBBr').textContent=this.value+'%'">
+      </div>
+    </div>
+    <div class="ctrl-section">
+      <div class="ctrl-section-title">光标调节</div>
+      <div class="ctrl-slider-row">
+        <div class="ctrl-slider-label"><span>圆圈不透明度</span><span class="ctrl-slider-val" id="vCO">80%</span></div>
+        <input type="range" min="0" max="100" value="80" oninput="var e=document.querySelector('.out-circle');if(e)e.style.opacity=this.value/100;document.getElementById('vCO').textContent=this.value+'%'">
+      </div>
+      <div class="ctrl-slider-row">
+        <div class="ctrl-slider-label"><span>圆点不透明度</span><span class="ctrl-slider-val" id="vDO">100%</span></div>
+        <input type="range" min="0" max="100" value="100" oninput="var e=document.querySelector('.in-circle');if(e)e.style.opacity=this.value/100;document.getElementById('vDO').textContent=this.value+'%'">
+      </div>
+      <div class="ctrl-slider-row">
+        <div class="ctrl-slider-label"><span>线条粗细</span><span class="ctrl-slider-val" id="vSW">0.5</span></div>
+        <input type="range" min="1" max="30" value="5" oninput="var v=this.value/10,e=document.querySelector('.out-circle');if(e)e.style.strokeWidth=v;document.getElementById('vSW').textContent=v.toFixed(1)">
+      </div>
+    </div>
+    <div class="ctrl-section">
+      <div class="ctrl-section-title">流体效果</div>
+      <div class="ctrl-slider-row">
+        <div class="ctrl-slider-label"><span>影响范围</span><span class="ctrl-slider-val" id="vFR">100%</span></div>
+        <input type="range" min="20" max="300" value="100" oninput="window.__fluidRangeScale=this.value/100;document.getElementById('vFR').textContent=this.value+'%'">
+      </div>
+      <div class="ctrl-slider-row">
+        <div class="ctrl-slider-label"><span>笔触粗细</span><span class="ctrl-slider-val" id="vFS">100%</span></div>
+        <input type="range" min="30" max="250" value="100" oninput="if(window.__pUniforms&&window.__pUniforms.uParticleSize)window.__pUniforms.uParticleSize.value=1.35*(this.value/100);document.getElementById('vFS').textContent=this.value+'%'">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){var t=setInterval(function(){var e=document.querySelector('.cursor-w .out-circle');if(e){e.style.opacity=0.8;clearInterval(t);}},200);setTimeout(function(){clearInterval(t);},10000);})();
+</script>
+</body>
+</html>
