@@ -11,7 +11,11 @@ export function createAmbientEngine() {
 
   const ensure = () => {
     if (context) return;
-    context = new AudioContext();
+    try {
+      context = new AudioContext();
+    } catch {
+      return;
+    }
     master = context.createGain();
     master.gain.value = 0;
     master.connect(context.destination);
@@ -63,6 +67,23 @@ export function createAmbientEngine() {
       master.gain.linearRampToValueAtTime(0, context.currentTime + 0.35);
     },
     setScene,
+    destroy() {
+      if (!context) return;
+      try {
+        main?.stop();
+        poem?.stop();
+        painting?.stop();
+      } catch { /* already stopped */ }
+      void context.close();
+      context = null;
+      master = null;
+      main = null;
+      poem = null;
+      painting = null;
+      mainGain = null;
+      poemGain = null;
+      paintingGain = null;
+    },
   };
 }
 

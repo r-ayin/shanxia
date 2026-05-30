@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Lenis from '@studio-freight/lenis';
 import { ChevronRight, Menu, Pause, Play, RotateCcw, X } from 'lucide-react';
 import { gsap } from 'gsap';
@@ -103,7 +103,7 @@ function SubscriptionSection({ onPlaceholder }: { onPlaceholder: (title: string,
     <section id="subscribe" className="advantages-section" data-section-surface="light">
       <div className="advantages-shell">
         <div className="advantages-intro reveal-panel" data-asset-code="BIZ-001">
-          <h1>成为你自己作品宇宙的同行者</h1>
+          <h2>成为你自己作品宇宙的同行者</h2>
           <p>
             这是一个可重新填充的沉浸式档案页：你可以放入自己的文字、图像、声音、视频、地图和会员内容。
           </p>
@@ -250,8 +250,6 @@ function ShareSection({
 }
 
 function Footer({ onPlaceholder }: { onPlaceholder: (title: string, body?: string) => void }) {
-  const groups = useMemo(() => footerGroups, []);
-
   return (
     <footer className="site-footer">
       <div data-asset-code="LINK-002">
@@ -275,7 +273,7 @@ function Footer({ onPlaceholder }: { onPlaceholder: (title: string, body?: strin
         </a>
       </div>
       <div className="footer-grid" data-asset-code="LINK-001">
-        {groups.map((group, index) => (
+        {footerGroups.map((group, index) => (
           <nav key={index} aria-label={`页脚链接组 ${index + 1}`}>
             {group.map((item) => (
               <a className="magnetic" href={`#${slug(item)}`} key={item} onClick={(event) => {
@@ -288,7 +286,7 @@ function Footer({ onPlaceholder }: { onPlaceholder: (title: string, body?: strin
           </nav>
         ))}
       </div>
-      <p>版权所有 2026</p>
+      <p>版权所有 {new Date().getFullYear()}</p>
     </footer>
   );
 }
@@ -323,7 +321,7 @@ function InteractionDialog({
 }
 
 function slug(value: string) {
-  return encodeURIComponent(value.trim().toLowerCase().replace(/\s+/g, '-'));
+  return value.trim().toLowerCase().replace(/\s+/g, '-');
 }
 
 export default App;

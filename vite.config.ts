@@ -11,8 +11,6 @@ function annotationApi() {
       const latestFile = path.join(annotationDir, 'latest.json');
 
       server.middlewares.use('/api/annotations', (req, res, next) => {
-        if (!req.url?.startsWith('/') && req.url) return next();
-
         if (req.method === 'GET') {
           res.setHeader('Content-Type', 'application/json; charset=utf-8');
           if (!fs.existsSync(latestFile)) {

@@ -72,6 +72,10 @@ export function CursorFluidSource() {
         script.addEventListener('load', start, { once: true });
         script.addEventListener('error', () => {
           console.error('[CursorFluid] Failed to load source script:', SCRIPT_SRC);
+          document.body.style.cursor = '';
+          document.querySelectorAll<HTMLElement>('.magnetic, .text-button, .icon-button, .faq-trigger, .outline-button, .scroll-cue').forEach((el) => {
+            el.style.cursor = '';
+          });
         });
         document.body.appendChild(script);
         cleanupLoad = () => script.removeEventListener('load', start);
