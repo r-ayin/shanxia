@@ -1,0 +1,1594 @@
+<!DOCTYPE html><html lang="en" class="cursor-fluid-source-active notouch lenis tablet desktop" style="--vw: 12.8px; --dvh: 7.2px; --svh: 7.2px; --lvh: 1vh; --full-height-mobile: 100vh;"><head>
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050403">
+    <title>山夏.skill</title>
+  <style type="text/css" data-vite-dev-id="E:/x-tool/xia/src/styles.css">:root {
+  color-scheme: dark;
+  --black: #050403;
+  --ink: #12100d;
+  --ash: #9d9589;
+  --paper: #e5d9c6;
+  --paper-strong: #f4ecdc;
+  --clay: #8c6040;
+  --moss: #48533e;
+  --line: rgba(229, 217, 198, 0.22);
+  --dark-line: rgba(18, 16, 13, 0.18);
+  --serif: "Canela Text", "Iowan Old Style", "Cormorant Garamond", Georgia, serif;
+  --sans: "Roobert", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--black);
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--black);
+  color: var(--paper);
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+.magnetic {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.site-header {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 22px 34px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: clamp(20px, 1.7vw, 29px);
+  line-height: 1;
+}
+
+.brand-placeholder {
+  width: clamp(138px, 12vw, 190px);
+  height: 1px;
+}
+
+.desktop-nav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(17px, 2vw, 34px);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.desktop-nav a,
+.text-button {
+  opacity: 0.82;
+  transition: opacity 180ms ease;
+}
+
+.desktop-nav a:hover,
+.text-button:hover {
+  opacity: 1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.text-button,
+.icon-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+html.cursor-fluid-source-active .text-button,
+html.cursor-fluid-source-active .icon-button,
+html.cursor-fluid-source-active .faq-trigger,
+html.cursor-fluid-source-active .outline-button,
+html.cursor-fluid-source-active .scroll-cue,
+html.cursor-fluid-source-active .sound-toggle,
+html.cursor-fluid-source-active .xp-back,
+html.cursor-fluid-source-active .cta-line,
+html.cursor-fluid-source-active .magnetic {
+  cursor: none;
+}
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 18px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 88px 28px;
+  background: rgba(5, 4, 3, 0.96);
+  color: var(--paper);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-100%);
+  transition:
+    transform 720ms cubic-bezier(.77, 0, .175, 1),
+    opacity 120ms ease,
+    visibility 0s linear 120ms;
+}
+
+.mobile-menu.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    transform 720ms cubic-bezier(.77, 0, .175, 1),
+    opacity 220ms ease;
+}
+
+.mobile-menu a {
+  font-family: var(--serif);
+  font-size: clamp(32px, 14vw, 64px);
+  line-height: 0.95;
+}
+
+#cf-wrapper {
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+#cf-root {
+  pointer-events: none !important;
+}
+
+#cf-root .xp-canvas {
+  z-index: 0 !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+}
+
+#cf-root .loader-experience {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#cf-root .cursor-w {
+  z-index: 80 !important;
+  mix-blend-mode: normal;
+  width: 0;
+  height: 0;
+}
+
+#cf-root .cursor {
+  position: absolute;
+  left: -47.5px;
+  top: -47.5px;
+  width: 95px;
+  height: 95px;
+  overflow: visible;
+}
+
+#cf-root .cursor-w .hover-text {
+  color: rgba(18, 16, 13, 0.88);
+}
+
+body.annotation-mode #cf-root .cursor-w {
+  display: none !important;
+}
+
+body.annotation-mode {
+  cursor: crosshair;
+}
+
+.annotation-dock {
+  position: fixed;
+  z-index: 140;
+  left: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid rgba(244, 236, 220, 0.18);
+  border-radius: 999px;
+  background: rgba(10, 8, 6, 0.78);
+  color: var(--paper);
+  backdrop-filter: blur(18px);
+}
+
+.annotation-dock button {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(244, 236, 220, 0.18);
+  border-radius: 999px;
+  background: rgba(244, 236, 220, 0.06);
+  color: inherit;
+  cursor: pointer;
+}
+
+.annotation-dock .annotation-main {
+  display: inline-flex;
+  width: auto;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.annotation-dock .annotation-main.is-active,
+.annotation-actions button:not(.annotation-danger) {
+  background: var(--paper);
+  color: #0b0907;
+}
+
+.annotation-dock span {
+  min-width: 38px;
+  color: rgba(244, 236, 220, 0.68);
+  font-size: 12px;
+  text-align: center;
+}
+
+.annotation-hint {
+  position: fixed;
+  z-index: 135;
+  left: 50%;
+  top: 22px;
+  display: none;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  border: 1px solid rgba(244, 236, 220, 0.2);
+  border-radius: 999px;
+  background: rgba(10, 8, 6, 0.78);
+  color: var(--paper);
+  font-size: 13px;
+  backdrop-filter: blur(18px);
+}
+
+.annotation-hint.active {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.annotation-hint span {
+  color: rgba(244, 236, 220, 0.56);
+}
+
+.annotation-capture {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  cursor: crosshair;
+}
+
+.annotation-rect,
+.annotation-marker {
+  position: fixed;
+  z-index: 126;
+  border: 1px solid rgba(246, 185, 83, 0.96);
+  background: rgba(246, 185, 83, 0.1);
+  box-shadow: 0 0 0 1px rgba(4, 3, 2, 0.35), 0 18px 48px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+
+.annotation-rect.is-pending {
+  z-index: 132;
+  background: rgba(246, 185, 83, 0.18);
+}
+
+.annotation-subject-highlight {
+  position: fixed;
+  z-index: 124;
+  border: 1px solid rgba(118, 226, 255, 0.95);
+  background: rgba(118, 226, 255, 0.09);
+  box-shadow: 0 0 0 1px rgba(4, 3, 2, 0.35), 0 0 34px rgba(118, 226, 255, 0.18);
+  pointer-events: none;
+}
+
+.annotation-subject-highlight span {
+  position: absolute;
+  top: -24px;
+  left: -1px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(118, 226, 255, 0.96);
+  color: #071013;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.annotation-marker {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 108px;
+  min-height: 42px;
+  padding: 7px;
+  color: var(--paper);
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.annotation-marker span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f6b953;
+  color: #0b0907;
+  font-size: 12px;
+}
+
+.annotation-marker strong {
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(4, 3, 2, 0.66);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.annotation-form {
+  position: fixed;
+  z-index: 150;
+  right: 24px;
+  top: 78px;
+  width: min(390px, calc(100vw - 40px));
+  padding: 22px;
+  border: 1px solid rgba(244, 236, 220, 0.22);
+  background: rgba(13, 11, 8, 0.94);
+  color: var(--paper);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(24px);
+}
+
+.annotation-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.annotation-form p {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: 31px;
+  line-height: 1;
+}
+
+.annotation-form label {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: rgba(244, 236, 220, 0.68);
+  font-size: 13px;
+}
+
+.annotation-form select,
+.annotation-form textarea {
+  width: 100%;
+  border: 1px solid rgba(244, 236, 220, 0.18);
+  background: rgba(244, 236, 220, 0.08);
+  color: var(--paper);
+  font: inherit;
+}
+
+.annotation-form select {
+  height: 42px;
+  padding: 0 10px;
+}
+
+.annotation-form option {
+  background: #15110d;
+  color: var(--paper);
+}
+
+.annotation-form textarea {
+  min-height: 124px;
+  resize: vertical;
+  padding: 12px;
+  line-height: 1.45;
+}
+
+.annotation-meta,
+.annotation-context {
+  margin: -6px 0 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(244, 236, 220, 0.12);
+  background: rgba(244, 236, 220, 0.05);
+  color: rgba(244, 236, 220, 0.66);
+  font-size: 12px;
+  line-height: 1.38;
+}
+
+.annotation-context {
+  margin-top: 0;
+}
+
+.annotation-context span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--paper);
+  font-size: 12px;
+}
+
+.annotation-context p {
+  margin: 0 0 5px;
+  color: rgba(244, 236, 220, 0.62);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.annotation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.annotation-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid rgba(244, 236, 220, 0.22);
+  border-radius: 999px;
+  background: rgba(244, 236, 220, 0.08);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.annotation-actions button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.annotation-actions .annotation-danger {
+  margin-right: auto;
+  border-color: rgba(240, 100, 82, 0.38);
+  color: #ffb1a6;
+}
+
+.experience-shell {
+  position: relative;
+  height: 200vh;
+  min-height: 0;
+}
+
+.experience-shell.loaded .experience-sticky {
+  pointer-events: auto;
+}
+
+.experience-shell.is-poem .experience-sticky,
+.experience-shell.is-painting .experience-sticky {
+  z-index: 12;
+}
+
+.reveal-panel {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 800ms ease, transform 800ms ease;
+}
+
+html.cursor-fluid-source-active body {
+  cursor: none;
+}
+
+.experience-sticky {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100vh;
+  min-height: 560px;
+  z-index: 2;
+  --pointer-x: 0;
+  --pointer-y: 0;
+}
+
+
+.opening-title {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 49%;
+  width: min(980px, calc(100vw - 56px));
+  transform: translate3d(calc(-50% + var(--pointer-x) * -10px), calc(-50% + var(--pointer-y) * -7px), 0);
+  color: var(--ink);
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 100ms linear;
+}
+
+.opening-title h1 {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(62px, 9.8vw, 178px);
+  font-weight: 300;
+  line-height: 0.86;
+  white-space: nowrap;
+  text-shadow: 0 2px 24px rgba(244, 236, 220, 0.5), 0 1px 6px rgba(244, 236, 220, 0.3);
+}
+
+.opening-title-glyph {
+  display: inline-block;
+  opacity: clamp(0, calc(1 - var(--title-scatter) * 1.22), 1);
+  filter: blur(calc(var(--title-scatter) * 3px));
+  transform:
+    translate3d(
+      calc(var(--dx) * var(--title-scatter) * 1px),
+      calc(var(--dy) * var(--title-scatter) * 1px),
+      0
+    )
+    rotate(calc(var(--rot) * var(--title-scatter) * 1deg))
+    scale(calc(1 - var(--title-scatter) * 0.22));
+  transition: opacity 120ms linear, filter 120ms linear, transform 120ms linear;
+  will-change: opacity, filter, transform;
+}
+
+.opening-title-dust {
+  position: absolute;
+  inset: -18vh -16vw;
+  z-index: 1;
+  opacity: clamp(0, calc(var(--title-scatter) * 1.4), 0.92);
+}
+
+.opening-title-dust i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--size) * 1px);
+  height: calc(var(--size) * 1px);
+  border-radius: 50%;
+  background: rgba(18, 16, 13, 0.6);
+  box-shadow: 0 0 12px rgba(18, 16, 13, 0.3);
+  opacity: clamp(0, calc(var(--title-scatter) * 1.3 - 0.1), 0.8);
+  transform:
+    translate3d(
+      calc(-50% + var(--dx) * var(--title-scatter) * 1.45px),
+      calc(-50% + var(--dy) * var(--title-scatter) * 1.15px + var(--delay) * 1.5px),
+      0
+    )
+    scale(calc(0.5 + var(--title-scatter) * 0.9));
+  will-change: opacity, transform;
+}
+
+.opening-poem {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: calc(100vw - 152px);
+  color: var(--ink);
+  font-family: var(--serif);
+  pointer-events: none;
+  text-shadow: 0 1px 12px rgba(244, 236, 220, 0.4);
+  transform: translate3d(calc(var(--pointer-x) * -7px), calc(var(--pointer-y) * -5px), 0);
+  transition: transform 100ms linear;
+}
+
+.opening-poem span {
+  display: block;
+  margin-bottom: clamp(14px, 2.2vh, 22px);
+  color: rgba(18, 16, 13, 0.52);
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.opening-poem h2 {
+  margin: 0 0 clamp(16px, 2.6vh, 26px);
+  font-size: clamp(44px, 3.1vw, 72px);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: 0;
+}
+
+.opening-poem p {
+  max-width: none;
+  margin: 0 0 clamp(6px, 0.8vh, 10px);
+  color: rgba(18, 16, 13, 0.78);
+  font-family: var(--serif);
+  font-size: clamp(22px, 1.42vw, 34px);
+  font-weight: 300;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.opening-poem-primary {
+  left: clamp(24px, 4vw, 76px);
+  top: clamp(86px, 12vh, 132px);
+  opacity: clamp(0, calc(0.96 - var(--stage-progress) * 2.25), 0.96);
+  transform:
+    translate3d(
+      calc(var(--pointer-x) * -7px - var(--stage-progress) * 42px),
+      calc(var(--pointer-y) * -5px - var(--stage-progress) * 28px),
+      0
+    );
+}
+
+.opening-poem-secondary {
+  left: clamp(24px, 4vw, 76px);
+  bottom: clamp(68px, 10vh, 118px);
+  width: max-content;
+  max-width: calc(100vw - 152px);
+  opacity: clamp(0, calc((var(--stage-progress) - 0.34) * 3.2), 0.94);
+  transform:
+    translate3d(
+      calc(var(--pointer-x) * -7px),
+      calc(var(--pointer-y) * -5px + (1 - var(--stage-progress)) * 34px),
+      0
+    );
+}
+
+.experience-loader {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  transition: opacity 760ms ease, visibility 760ms ease;
+}
+
+.experience-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-lockup {
+  width: min(280px, 68vw);
+  text-align: center;
+}
+
+.loader-mark {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.loader-line {
+  position: relative;
+  height: 1px;
+  margin-top: 18px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.loader-line span {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: left;
+  animation: loadLine 1.25s ease forwards;
+}
+
+.loader-lockup p {
+  margin: 18px 0 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.loader-description {
+  position: absolute;
+  bottom: 9vh;
+  left: 50%;
+  width: min(410px, calc(100vw - 48px));
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.74);
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.1vw, 31px);
+  line-height: 1.15;
+}
+
+@keyframes loadLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-cue {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: clamp(42px, 7vh, 82px);
+  transform: translateX(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  animation: cueIn 1s ease 1.6s forwards;
+}
+
+.scroll-cue::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 48px;
+  margin: 16px auto 0;
+  background: currentColor;
+  transform-origin: top;
+  animation: cueLine 1.7s ease-in-out infinite;
+}
+
+.scroll-cue.is-hidden {
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scroll-cue.is-hidden::after {
+  display: none;
+}
+
+@keyframes cueIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cueLine {
+  0%, 100% {
+    transform: scaleY(0.25);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.sound-toggle {
+  position: absolute;
+  z-index: 6;
+  right: 34px;
+  bottom: 34px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 112px;
+  height: 34px;
+  border: 1px solid rgba(18, 16, 13, 0.3);
+  border-radius: 999px;
+  background: rgba(244, 236, 220, 0.38);
+  backdrop-filter: blur(14px);
+  color: var(--ink);
+}
+
+.sound-toggle svg:last-child {
+  width: 68px;
+  height: 18px;
+}
+
+.sound-toggle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.immersive-panel,
+.painting-panel {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 92px 28px;
+  background: rgba(244, 236, 220, 0.88);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 620ms ease, visibility 620ms ease;
+}
+
+.immersive-panel.active,
+.painting-panel.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.full-poem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(30px, 4.8vw, 76px);
+  line-height: 1.02;
+  text-align: center;
+}
+
+.painting-panel p {
+  width: min(620px, calc(100vw - 48px));
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 78px);
+  line-height: 0.98;
+  text-align: center;
+}
+
+.xp-back {
+  position: absolute;
+  top: 96px;
+  left: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.advantages-section {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(82px, 14vw, 190px) 34px clamp(76px, 10vw, 140px);
+}
+
+.advantages-shell {
+  width: min(1360px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) minmax(420px, 1.08fr);
+  gap: clamp(48px, 8vw, 142px);
+}
+
+.advantages-intro {
+  min-height: 56vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.advantages-intro h1,
+.benefits-grid h2,
+.faq-shell h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(45px, 6.8vw, 116px);
+  line-height: 0.88;
+  font-weight: 300;
+}
+
+.advantages-intro p {
+  width: min(460px, 100%);
+  margin: 34px 0 0;
+  color: rgba(18, 16, 13, 0.66);
+  font-size: clamp(17px, 1.55vw, 24px);
+  line-height: 1.35;
+}
+
+.benefits-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.benefits-grid h2 {
+  margin-bottom: 64px;
+  font-size: clamp(40px, 5.2vw, 88px);
+}
+
+.benefit-row {
+  display: grid;
+  grid-template-columns: 54px minmax(170px, 0.72fr) minmax(240px, 1fr);
+  gap: 24px;
+  padding: 27px 0;
+  border-top: 1px solid var(--dark-line);
+}
+
+.benefit-row:last-of-type {
+  border-bottom: 1px solid var(--dark-line);
+}
+
+.benefit-row span {
+  color: rgba(18, 16, 13, 0.42);
+  font-size: 12px;
+}
+
+.benefit-row h3,
+.benefit-row p {
+  margin: 0;
+  font-size: clamp(18px, 1.65vw, 26px);
+  line-height: 1.14;
+  font-weight: 400;
+}
+
+.benefit-row p {
+  color: rgba(18, 16, 13, 0.62);
+}
+
+.offer-card {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  margin-top: 30px;
+  padding: 24px 0;
+  border-top: 1px solid var(--dark-line);
+  border-bottom: 1px solid var(--dark-line);
+}
+
+.offer-card.gift {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.offer-card span {
+  color: rgba(18, 16, 13, 0.62);
+}
+
+.cta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.faq-section {
+  position: relative;
+  z-index: 10;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0 34px clamp(80px, 12vw, 160px);
+}
+
+.faq-shell {
+  width: min(1360px, 100%);
+  margin: 0 auto;
+}
+
+.faq-shell h2 {
+  width: min(760px, 100%);
+  margin-bottom: 72px;
+  font-size: clamp(44px, 5.8vw, 98px);
+}
+
+.faq-list {
+  border-top: 1px solid var(--dark-line);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--dark-line);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  align-items: start;
+  gap: 24px;
+  padding: 31px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+.faq-trigger span {
+  width: min(720px, 100%);
+  font-family: var(--serif);
+  font-size: clamp(27px, 3.2vw, 54px);
+  line-height: 0.98;
+}
+
+.faq-trigger strong {
+  justify-self: end;
+  color: rgba(18, 16, 13, 0.56);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.faq-answer {
+  height: 0;
+  overflow: hidden;
+}
+
+.faq-answer > div {
+  width: min(640px, 100%);
+  margin-left: auto;
+  padding: 0 0 34px;
+}
+
+.faq-answer p {
+  margin: 0 0 16px;
+  color: rgba(18, 16, 13, 0.68);
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.46;
+}
+
+.asset-section {
+  position: relative;
+  z-index: 10;
+  background: #11110f;
+  color: var(--paper);
+  padding: clamp(72px, 11vw, 150px) 34px;
+}
+
+.asset-shell {
+  width: min(1360px, 100%);
+  margin: 0 auto;
+}
+
+.asset-heading {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.34fr) minmax(320px, 0.96fr) minmax(260px, 0.7fr);
+  gap: 30px;
+  align-items: end;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(244, 236, 220, 0.18);
+}
+
+.asset-heading p,
+.asset-heading span {
+  margin: 0;
+  color: rgba(244, 236, 220, 0.62);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.asset-heading h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(44px, 6.1vw, 108px);
+  line-height: 0.9;
+  font-weight: 300;
+}
+
+.asset-groups {
+  display: flex;
+  flex-direction: column;
+}
+
+.asset-group {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.42fr) minmax(520px, 1fr);
+  gap: clamp(32px, 5vw, 86px);
+  padding: 42px 0;
+  border-bottom: 1px solid rgba(244, 236, 220, 0.16);
+}
+
+.asset-group__title h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(31px, 3.4vw, 58px);
+  line-height: 0.98;
+  font-weight: 300;
+}
+
+.asset-group__title p {
+  margin: 18px 0 0;
+  width: min(360px, 100%);
+  color: rgba(244, 236, 220, 0.6);
+  font-size: 15px;
+  line-height: 1.46;
+}
+
+.asset-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.asset-item {
+  min-height: 260px;
+  padding: 20px;
+  border: 1px solid rgba(244, 236, 220, 0.16);
+  background: rgba(244, 236, 220, 0.035);
+}
+
+.asset-item__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.asset-item__topline span {
+  color: rgba(244, 236, 220, 0.44);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.asset-item__topline strong {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid rgba(244, 236, 220, 0.24);
+  border-radius: 999px;
+  color: var(--paper);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  font-weight: 500;
+}
+
+.asset-item h4 {
+  margin: 0 0 18px;
+  font-size: clamp(20px, 1.8vw, 29px);
+  line-height: 1.06;
+  font-weight: 400;
+}
+
+.asset-item p {
+  margin: 0 0 9px;
+  color: rgba(244, 236, 220, 0.68);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.asset-item strong {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.asset-item code {
+  display: block;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(244, 236, 220, 0.12);
+  color: rgba(244, 236, 220, 0.56);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.share-section {
+  position: relative;
+  z-index: 10;
+  background: #0b0907;
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 42px 34px;
+  border-top: 1px solid rgba(244, 236, 220, 0.14);
+  border-bottom: 1px solid rgba(244, 236, 220, 0.14);
+}
+
+.share-section p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(30px, 4vw, 68px);
+  line-height: 1;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(244, 236, 220, 0.44);
+  border-radius: 999px;
+  background: transparent;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr minmax(360px, 1.1fr) auto;
+  gap: 34px;
+  align-items: start;
+  padding: 56px 34px;
+  background: #0b0907;
+  color: var(--paper);
+}
+
+.award {
+  display: block;
+  width: max-content;
+  margin-bottom: 10px;
+  color: rgba(244, 236, 220, 0.62);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 28px;
+}
+
+.footer-grid nav {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-grid a,
+.site-footer p {
+  color: rgba(244, 236, 220, 0.72);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.site-footer p {
+  justify-self: end;
+  margin: 0;
+}
+
+.interaction-dialog {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(5, 4, 3, 0.58);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms ease, visibility 260ms ease;
+}
+
+.interaction-dialog.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.interaction-dialog__panel {
+  position: relative;
+  width: min(480px, 100%);
+  padding: 30px 34px 34px;
+  border: 1px solid rgba(244, 236, 220, 0.28);
+  background: rgba(15, 13, 10, 0.92);
+  color: var(--paper);
+  backdrop-filter: blur(20px);
+}
+
+.interaction-dialog__panel .icon-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+}
+
+.interaction-dialog__panel h2 {
+  width: calc(100% - 44px);
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.2vw, 54px);
+  line-height: 0.96;
+  font-weight: 300;
+}
+
+.interaction-dialog__panel p {
+  margin: 18px 0 0;
+  color: rgba(244, 236, 220, 0.72);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (max-width: 980px) {
+  .site-header {
+    grid-template-columns: auto 1fr;
+    padding: 18px 20px;
+    mix-blend-mode: normal;
+  }
+
+  .desktop-nav,
+  .text-button,
+  .pill-button {
+    display: none;
+  }
+
+  .header-actions {
+    justify-self: end;
+  }
+
+  .mobile-only {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .experience-shell {
+    height: 200vh;
+  }
+
+  .experience-sticky {
+    min-height: 520px;
+  }
+
+  .opening-title {
+    top: 48%;
+    width: calc(100vw - 36px);
+  }
+
+  .opening-title h1 {
+    font-size: clamp(52px, 15vw, 98px);
+  }
+
+  .opening-poem {
+    width: max-content;
+    max-width: calc(100vw - 40px);
+  }
+
+  .opening-poem h2 {
+    font-size: clamp(38px, 10.5vw, 60px);
+  }
+
+  .opening-poem p {
+    font-size: clamp(18px, 4.8vw, 28px);
+    line-height: 1.16;
+    white-space: nowrap;
+  }
+
+  .opening-poem-primary {
+    top: 88px;
+  }
+
+  .opening-poem-secondary {
+    bottom: 72px;
+    width: max-content;
+    max-width: calc(100vw - 40px);
+  }
+
+  .sound-toggle {
+    right: 18px;
+    bottom: 22px;
+  }
+
+  .advantages-section,
+  .faq-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .advantages-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .advantages-intro {
+    min-height: auto;
+  }
+
+  .benefit-row {
+    grid-template-columns: 34px 1fr;
+  }
+
+  .benefit-row p {
+    grid-column: 2;
+  }
+
+  .offer-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-line {
+    width: max-content;
+  }
+
+  .faq-trigger {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-trigger strong {
+    justify-self: start;
+  }
+
+  .faq-answer > div {
+    margin-left: 0;
+  }
+
+  .asset-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .asset-heading,
+  .asset-group,
+  .asset-items {
+    grid-template-columns: 1fr;
+  }
+
+  .asset-heading {
+    align-items: start;
+  }
+
+  .share-section {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 38px 20px;
+  }
+
+  .share-actions {
+    justify-content: flex-start;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+    padding: 44px 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer p {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .loader-description {
+    bottom: 7vh;
+  }
+
+  .scroll-cue {
+    bottom: 34px;
+  }
+
+  .sound-toggle {
+    width: 44px;
+    justify-content: center;
+  }
+
+  .sound-toggle svg:last-child {
+    display: none;
+  }
+
+  .full-poem {
+    font-size: clamp(28px, 9.2vw, 48px);
+  }
+
+  .xp-back {
+    top: 84px;
+    left: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-title-glyph,
+  .opening-title-dust i {
+    transition: none;
+    animation: none;
+  }
+
+  .loader-line span {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .scroll-cue {
+    animation: none;
+    opacity: 1;
+  }
+
+  .scroll-cue::after {
+    animation: none;
+  }
+
+  .opening-cover {
+    will-change: auto;
+  }
+
+  .immersive-panel,
+  .painting-panel {
+    transition-duration: 0ms;
+  }
+
+  .experience-loader {
+    transition-duration: 0ms;
+  }
+
+  .mobile-menu {
+    transition-duration: 0ms;
+  }
+}
+</style><link rel="stylesheet" href="http://127.0.0.1:5173/cursor-fluid/cursor-fluid-min.css"></head>
+  <body class="wp-singular page-template page-template-unsubscribed page-template-unsubscribed-php page page-id-558 wp-theme-davidwhyte theme-davidwhyte woocommerce-no-js" data-component="MobileResize" style="--vh: 7.2px; --vw: 12.8px;"><footer id="footer" style="display: none !important;" class="hidden"></footer><div id="menu-mobile" data-component="MenuMobile" style="display: none !important;"><div class="cart"></div></div><header id="header" data-component="Header" class="companion-page" data-scroll-direction="-1" style="display: none !important; opacity: 1;" data-theme="dark"><div class="banner"><div class="banner-text"></div></div><div class="logo"><a href="/"></a></div><div class="menu"></div><div class="cart"></div><button class="menu-mobile-btn"></button><div class="home-pages"></div><div class="three-sundays-pages"></div><div class="companion-pages active"></div><div class="account-pages"></div><div class="course-pages"></div><div class="cp-course-pages"></div><div class="cp-talks-pages"></div><div class="cp-films-pages"></div></header>
+    <div id="root"><div class="annotation-dock annotation-ui"><button class="annotation-main" type="button" data-explorbot-eidx="e4"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square-plus"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v6"></path><path d="M9 10h6"></path></svg>标注</button><span>0 条</span><button type="button" aria-label="复制标注" data-explorbot-eidx="e8"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button><button type="button" aria-label="下载标注" data-explorbot-eidx="e12"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg></button><button type="button" aria-label="清空标注" data-explorbot-eidx="e16"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg></button></div><div class="annotation-hint annotation-ui">拖拽框选要修改的位置<span>已保存 0 条到文件</span></div><header class="site-header"><div class="brand-placeholder" aria-hidden="true"></div><nav class="desktop-nav" aria-label="主导航" data-asset-code="BRAND-002"><a class="magnetic" href="#writing" data-explorbot-eidx="e22">文字档案</a><a class="magnetic" href="#walking" data-explorbot-eidx="e23">行走路线</a><a class="magnetic" href="#events" data-explorbot-eidx="e24">现场活动</a><a class="magnetic" href="#speaking" data-explorbot-eidx="e25">演讲合作</a><a class="magnetic" href="#creation" data-explorbot-eidx="e26">共创项目</a><a class="magnetic" href="#store" data-explorbot-eidx="e27">商店</a></nav><div class="header-actions"><button class="text-button magnetic" type="button" data-explorbot-eidx="e29">登录</button><a class="pill-button magnetic" href="#subscribe" data-explorbot-eidx="e30">订阅</a><button class="icon-button mobile-only" type="button" aria-label="打开或关闭菜单"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button></div></header><div class="mobile-menu" data-asset-code="BRAND-002"><a href="#writing">文字档案</a><a href="#walking">行走路线</a><a href="#events">现场活动</a><a href="#speaking">演讲合作</a><a href="#creation">共创项目</a><a href="#store">商店</a><a href="#subscribe">订阅</a></div><main id="top"><section class="experience-shell loaded is-scroll" data-asset-code="VIS-001 VIS-002 VIS-003 VIS-004"><div class="experience-loader hidden" data-asset-code="BRAND-001"><div class="loader-lockup"><div class="loader-mark">私人灵感档案</div><div class="loader-line"><span></span></div><p>加载中</p></div><p class="loader-description">进入你的作品档案，探索文字、影像、声音与地图体验</p></div><div class="experience-sticky" style="--stage-progress: 0.0000; --title-scatter: 0.0000;"><article class="opening-poem opening-poem-primary" data-asset-code="EXP-004"><h2>美是未竟的。</h2><p>每一件真正美的事物，都留有缺口。</p><p>断臂的维纳斯比完整时更令人心悸。</p><p>俳句在十七个音节后戛然而止，余韵却漫入整个房间。</p><p>落日不会慢慢熄灭，它猛地沉下去：没有看够，才美。</p><p>未竟，不是残缺，而是向观看者敞开的邀请。</p><p>美拒绝被穷尽，所以它永远有一扇门没有关上。</p></article><div class="opening-title" data-asset-code="EXP-001" aria-label="山夏.Skill"><h1 aria-hidden="true"><span class="opening-title-glyph" aria-hidden="true" style="--dx: -161; --dy: -42; --rot: -21;">山</span><span class="opening-title-glyph" aria-hidden="true" style="--dx: -60; --dy: 49; --rot: -4.9;">夏</span><span class="opening-title-glyph" aria-hidden="true" style="--dx: -104; --dy: -56; --rot: 1.9;">.</span><span class="opening-title-glyph" aria-hidden="true" style="--dx: -55; --dy: 63; --rot: -1.3;">S</span><span class="opening-title-glyph" aria-hidden="true" style="--dx: 79; --dy: -70; --rot: -6.1;">k</span><span class="opening-title-glyph" aria-hidden="true" style="--dx: 65; --dy: 77; --rot: -2.5;">i</span><span class="opening-title-glyph" aria-hidden="true" style="--dx: 62; --dy: -84; --rot: 11.6;">l</span><span class="opening-title-glyph" aria-hidden="true" style="--dx: 200; --dy: 91; --rot: 28.9;">l</span></h1></div><article class="opening-poem opening-poem-secondary" data-asset-code="EXP-005"><h2>美永不止息</h2><p>花谢，美不会因此消失，它还存在。</p><p>存在在看花的人的眼睛里，</p><p>存在在“那年春天”这几个字里，</p><p>存在在下一朵花尚未开放的等待里。</p><p>美是流动的守恒：它从一个形式里离开，必在另一处重新燃起。</p><p>悲剧是美的，废墟是美的，沉默也是美的。</p><p>美甚至在潜伏，让人暂时看不到，</p><p>等待一个角度、</p><p>一段时间、</p><p>一双眼睛。</p></article><div class="immersive-panel" aria-hidden="true" data-asset-code="EXP-002"><button class="xp-back magnetic" type="button">返回</button><div class="full-poem"><span>每一件真正美的事物，都留有缺口。</span><span>断臂的维纳斯比完整时更令人心悸。</span><span>俳句在十七个音节后戛然而止，余韵却漫入整个房间。</span><span>落日不会慢慢熄灭，它猛地沉下去：没有看够，才美。</span><span>未竟，不是残缺，而是向观看者敞开的邀请。</span><span>美拒绝被穷尽，所以它永远有一扇门没有关上。</span><span>花谢，美不会因此消失，它还存在。</span><span>存在在看花的人的眼睛里，</span><span>存在在“那年春天”这几个字里，</span><span>存在在下一朵花尚未开放的等待里。</span><span>美是流动的守恒：它从一个形式里离开，必在另一处重新燃起。</span><span>悲剧是美的，废墟是美的，沉默也是美的。</span><span>美甚至在潜伏，让人暂时看不到，</span><span>等待一个角度、</span><span>一段时间、</span><span>一双眼睛。</span></div></div><div class="painting-panel" aria-hidden="true" data-asset-code="EXP-003"><button class="xp-back magnetic" type="button">返回</button><p>这是一层会被鼠标染开的水彩画面；你可以把它换成自己的图片、纹理或作品图集。</p></div><button class="scroll-cue magnetic" type="button" aria-label="打开画面" data-explorbot-eidx="e41"><span>打开画面</span></button><button class="sound-toggle magnetic" type="button" aria-label="声音关闭" data-asset-code="MEDIA-001 MEDIA-002 MEDIA-003" data-explorbot-eidx="e42"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg></button></div></section><section id="subscribe" class="advantages-section" data-section-surface="light"><div class="advantages-shell"><div class="advantages-intro reveal-panel" data-asset-code="BIZ-001"><h2>成为你自己作品宇宙的同行者</h2><p>这是一个可重新填充的沉浸式档案页：你可以放入自己的文字、图像、声音、视频、地图和会员内容。</p></div><div class="benefits-grid" data-asset-code="BIZ-001"><h2>可替换的内容权益</h2><article class="benefit-row"><span>01</span><h3>文字与笔记</h3><p>将你的文章、手稿、札记与片段整理成可搜索、可收藏的私人档案。</p></article><article class="benefit-row"><span>02</span><h3>影像与声音</h3><p>放入访谈、课程、朗读、短片和环境音，让内容拥有可停留的现场感。</p></article><article class="benefit-row"><span>03</span><h3>地图与路径</h3><p>用互动地图串联地点、路线、作品来源和个人经历。</p></article><div class="offer-card" data-asset-code="BIZ-002"><span>年度访问权益，支持试用或预约</span><a class="cta-line magnetic" href="#checkout" data-explorbot-eidx="e68">订阅 - ¥520 / 年 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg></a></div><div class="offer-card gift" data-asset-code="BIZ-002"><span>赠送访问权益给他人</span><a class="cta-line magnetic" href="#gift" data-explorbot-eidx="e73">赠送 - ¥520 / 年 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg></a></div></div></div></section><section class="faq-section" data-asset-code="BIZ-003"><div class="faq-shell"><h2>常见问题</h2><div class="faq-list"><article class="faq-item"><button class="faq-trigger magnetic" type="button" data-explorbot-eidx="e81"><span>这个页面可以换成我自己的主题吗？</span><strong>查看</strong></button><div class="faq-answer" style="height: 0px;"><div><p>可以。当前所有文字、图片、音频、纹理、会员按钮和页脚链接都已经拆成可替换元素。</p></div></div></article><article class="faq-item"><button class="faq-trigger magnetic" type="button" data-explorbot-eidx="e87"><span>我需要准备哪些图片和素材？</span><strong>查看</strong></button><div class="faq-answer" style="height: 0px;"><div><p>至少准备主视觉纹理、纸张或背景纹理、画面图集、品牌字体、三段体验文字、环境音频和订阅区文案。</p><p>如果你有 3D 模型，也可以放入预留的 GLB 位置替换当前生成场景。</p></div></div></article><article class="faq-item"><button class="faq-trigger magnetic" type="button" data-explorbot-eidx="e94"><span>鼠标跟随的水彩效果现在是怎样实现的？</span><strong>查看</strong></button><div class="faq-answer" style="height: 0px;"><div><p>页面使用低分辨率离屏画笔场记录鼠标轨迹，再由主画面着色器采样它来改变局部颜色、亮度、纹理和扩散感。</p></div></div></article><article class="faq-item"><button class="faq-trigger magnetic" type="button" data-explorbot-eidx="e100"><span>订阅和礼品按钮现在连接到哪里？</span><strong>查看</strong></button><div class="faq-answer" style="height: 0px;"><div><p>目前用中文弹层占位，避免点击无响应。接入支付后可替换为 Stripe、WooCommerce 或你自己的结账页面。</p></div></div></article><article class="faq-item"><button class="faq-trigger magnetic" type="button" data-explorbot-eidx="e106"><span>移动端会保留这些动效吗？</span><strong>查看</strong></button><div class="faq-answer" style="height: 0px;"><div><p>移动端保留滚动叙事和基础画面变化，鼠标专属的光标、水彩悬停和画笔场只在精细指针设备上启用。</p></div></div></article></div></div></section><section id="asset-inventory" class="asset-section"><div class="asset-shell"><div class="asset-heading"><p>替换清单</p><h2>当前所有填充元素分组</h2><span>每个可替换元素都有唯一编码；你后续只要引用编码，我就能准确定位并替换。</span></div><div class="asset-groups"><article class="asset-group"><div class="asset-group__title"><h3>01 品牌与基础文案</h3><p>控制站点名称、导航、按钮、弹层、页脚和通用提示语。</p></div><div class="asset-items"><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>BRAND-001</strong></div><h4>站点品牌名</h4><p><strong>编码：</strong>BRAND-001</p><p><strong>当前：</strong>私人灵感档案</p><p><strong>替换：</strong>你的品牌、项目、艺术家或机构名称</p><p><strong>规格：</strong>中文 2-8 字或英文短品牌名</p><code>src/content.ts:siteText.brand</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>BRAND-002</strong></div><h4>顶部导航</h4><p><strong>编码：</strong>BRAND-002</p><p><strong>当前：</strong>文字档案 / 行走路线 / 现场活动 / 演讲合作 / 共创项目 / 商店</p><p><strong>替换：</strong>你的栏目结构</p><p><strong>规格：</strong>建议 5-7 个栏目，每项 2-6 个中文字符</p><code>src/content.ts:navItems</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>BRAND-003</strong></div><h4>占位弹层文案</h4><p><strong>编码：</strong>BRAND-003</p><p><strong>当前：</strong>生产路由、登录和结账流说明</p><p><strong>替换：</strong>真实路由、客服说明或表单入口</p><p><strong>规格：</strong>每个弹层标题 4-12 字，正文 1-2 句</p><code>src/App.tsx:openPlaceholder</code></div></div></article><article class="asset-group"><div class="asset-group__title"><h3>02 沉浸体验文字</h3><p>控制首屏滚动叙事、全文面板和鼠标 hover 提示。</p></div><div class="asset-items"><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>EXP-001</strong></div><h4>开屏居中标题</h4><p><strong>编码：</strong>EXP-001</p><p><strong>当前：</strong>山夏.Skill</p><p><strong>替换：</strong>你的项目名、品牌名或作品标题</p><p><strong>规格：</strong>建议 2-12 个中文字符；可含少量英文或符号</p><code>src/content.ts:openingHeroTitle</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>EXP-002</strong></div><h4>全文展开面板</h4><p><strong>编码：</strong>EXP-002</p><p><strong>当前：</strong>自动拼接两段开屏诗文</p><p><strong>替换：</strong>完整长文、作品节选、策展声明</p><p><strong>规格：</strong>建议 120-320 个中文字符，过长需分段</p><code>src/components/ExperienceStage.tsx:full-poem</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>EXP-003</strong></div><h4>画面展开面板</h4><p><strong>编码：</strong>EXP-003</p><p><strong>当前：</strong>说明当前生成水彩层可替换</p><p><strong>替换：</strong>你的主图说明、作品介绍或图像标题</p><p><strong>规格：</strong>1 句主标题或 2 句短说明</p><code>src/components/ExperienceStage.tsx:painting-panel</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>EXP-004</strong></div><h4>第一屏小诗</h4><p><strong>编码：</strong>EXP-004</p><p><strong>当前：</strong>美是未竟的。</p><p><strong>替换：</strong>你的开屏诗文、宣言或短文</p><p><strong>规格：</strong>1 个大标题，5-8 行正文；正文单行建议 14-32 个中文字符</p><code>src/content.ts:openingPoems[0]</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>EXP-005</strong></div><h4>第二屏延续小诗</h4><p><strong>编码：</strong>EXP-005</p><p><strong>当前：</strong>美永不止息</p><p><strong>替换：</strong>第一屏文字的延续、第二段宣言或作品注释</p><p><strong>规格：</strong>1 个大标题，5-8 行正文；与第一屏保持同一排版体系</p><code>src/content.ts:openingPoems[1]</code></div></div></article><article class="asset-group"><div class="asset-group__title"><h3>03 三维画布场景与鼠标水彩</h3><p>控制全屏画布、离屏画笔场、粒子、纸面和画面纹理。</p></div><div class="asset-items"><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>VIS-001</strong></div><h4>3D 场景模型</h4><p><strong>编码：</strong>VIS-001</p><p><strong>当前：</strong>程序生成的水彩平面</p><p><strong>替换：</strong>你的 GLB/GLTF 场景、纸张、书页或空间模型</p><p><strong>规格：</strong>三维模型文件，建议小于 2MB，中心在原点附近</p><code>public/authorized/xp/models/scene.glb</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>VIS-002</strong></div><h4>纸张/背景纹理</h4><p><strong>编码：</strong>VIS-002</p><p><strong>当前：</strong>着色器生成的纸面噪声</p><p><strong>替换：</strong>纸张、布料、墙面、自然纹理等</p><p><strong>规格：</strong>图片文件，2048x2048 或 4096x4096</p><code>public/authorized/xp/textures/paper/texture.jpg</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>COVER-001</strong></div><h4>第一屏封面图</h4><p><strong>编码：</strong>COVER-001</p><p><strong>当前：</strong>树冠与天空照片</p><p><strong>替换：</strong>你的第一张开屏封面</p><p><strong>规格：</strong>建议横图 2560x1440 或更高，安全主体避开左侧诗文区</p><code>public/authorized/xp/covers/opening-01.jpg</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>COVER-002</strong></div><h4>第二屏封面图</h4><p><strong>编码：</strong>COVER-002</p><p><strong>当前：</strong>湖边人物照片</p><p><strong>替换：</strong>你的第二张开屏封面</p><p><strong>规格：</strong>建议横图 2560x1440 或更高，主体位于中右区域更稳定</p><code>public/authorized/xp/covers/opening-02.jpg</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>VIS-003</strong></div><h4>主画面图集</h4><p><strong>编码：</strong>VIS-003</p><p><strong>当前：</strong>生成的水彩颜色场</p><p><strong>替换：</strong>你的绘画、照片、展览图、产品局部</p><p><strong>规格：</strong>图片文件，横向 2048px 以上</p><code>public/authorized/xp/textures/atlas/texture.jpg</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>VIS-004</strong></div><h4>鼠标水彩光标与流体效果</h4><p><strong>编码：</strong>VIS-004</p><p><strong>当前：</strong>已集成 dw-components/cursor-fluid.js、app.js 和 cursor-fluid-min.css</p><p><strong>替换：</strong>替换为你自己的光标效果包或移除此组件</p><p><strong>规格：</strong>参见 public/cursor-fluid/ 目录，包含引擎 app.js</p><code>public/cursor-fluid/</code></div></div></article><article class="asset-group"><div class="asset-group__title"><h3>04 图片、视频与声音</h3><p>控制体验音轨、按钮声音、未来视频纹理和社交分享素材。</p></div><div class="asset-items"><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>MEDIA-001</strong></div><h4>主环境音</h4><p><strong>编码：</strong>MEDIA-001</p><p><strong>当前：</strong>浏览器音频生成的低频氛围音</p><p><strong>替换：</strong>你的主循环音频</p><p><strong>规格：</strong>音频文件，30-90 秒无缝循环</p><code>public/authorized/xp/sounds/loop-main.mp3</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>MEDIA-002</strong></div><h4>文字段落音轨</h4><p><strong>编码：</strong>MEDIA-002</p><p><strong>当前：</strong>浏览器音频生成的三角波氛围音</p><p><strong>替换：</strong>朗读、环境声、乐器或空间声</p><p><strong>规格：</strong>音频文件，30-90 秒无缝循环</p><code>public/authorized/xp/sounds/loop-poem.mp3</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>MEDIA-003</strong></div><h4>画面段落音轨</h4><p><strong>编码：</strong>MEDIA-003</p><p><strong>当前：</strong>浏览器音频生成的低频画面音</p><p><strong>替换：</strong>更明亮或更具质感的场景音</p><p><strong>规格：</strong>音频文件，30-90 秒无缝循环</p><code>public/authorized/xp/sounds/loop-painting.mp3</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>MEDIA-004</strong></div><h4>分享封面图</h4><p><strong>编码：</strong>MEDIA-004</p><p><strong>当前：</strong>暂无真实分享图</p><p><strong>替换：</strong>你的社交分享主图</p><p><strong>规格：</strong>1200x630 图片文件</p><code>public/authorized/social/share-cover.jpg</code></div></div></article><article class="asset-group"><div class="asset-group__title"><h3>05 订阅、问答与转化模块</h3><p>控制权益、价格、常见问答、订阅和礼品按钮。</p></div><div class="asset-items"><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>BIZ-001</strong></div><h4>订阅权益三项</h4><p><strong>编码：</strong>BIZ-001</p><p><strong>当前：</strong>文字与笔记 / 影像与声音 / 地图与路径</p><p><strong>替换：</strong>你的服务权益、产品卖点或会员内容</p><p><strong>规格：</strong>3 项，每项标题 4-8 字，描述 20-45 字</p><code>src/content.ts:benefits</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>BIZ-002</strong></div><h4>订阅按钮与价格</h4><p><strong>编码：</strong>BIZ-002</p><p><strong>当前：</strong>订阅 - ¥520 / 年</p><p><strong>替换：</strong>你的价格、周期和结账链接</p><p><strong>规格：</strong>按钮文字建议 8-14 字</p><code>src/App.tsx:SubscriptionSection</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>BIZ-003</strong></div><h4>常见问题</h4><p><strong>编码：</strong>BIZ-003</p><p><strong>当前：</strong>5 条中文问题与回答</p><p><strong>替换：</strong>你的购买说明、授权说明、会员说明</p><p><strong>规格：</strong>建议 4-7 条，每条回答 1-2 段</p><code>src/content.ts:faqItems</code></div></div></article><article class="asset-group"><div class="asset-group__title"><h3>06 页脚、奖项与外部链接</h3><p>控制页脚栏目、奖项徽标、政策链接和外部跳转。</p></div><div class="asset-items"><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>LINK-001</strong></div><h4>页脚链接组</h4><p><strong>编码：</strong>LINK-001</p><p><strong>当前：</strong>文字档案 / 行走路线 / 现场活动 / 演讲合作 / 授权咨询 / 关于项目</p><p><strong>替换：</strong>你的站点页脚结构</p><p><strong>规格：</strong>2-3 组，每组 2-4 项</p><code>src/content.ts:footerGroups</code></div><div class="asset-item"><div class="asset-item__topline"><span>可替换项</span><strong>LINK-002</strong></div><h4>奖项/外链标签</h4><p><strong>编码：</strong>LINK-002</p><p><strong>当前：</strong>灵感站点 / 视觉收录 / 动效案例</p><p><strong>替换：</strong>媒体报道、社交账号、合作伙伴</p><p><strong>规格：</strong>3 个以内，保持短标签</p><code>src/App.tsx:Footer</code></div></div></article></div></div></section><section class="share-section" data-asset-code="MEDIA-004"><p>分享这段体验</p><div class="share-actions"><button class="outline-button magnetic" type="button" data-explorbot-eidx="e473"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>重新开始体验</button><button class="outline-button magnetic" type="button" data-asset-code="MEDIA-001 MEDIA-002 MEDIA-003" data-explorbot-eidx="e477"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>声音关闭</button></div></section></main><footer class="site-footer"><div data-asset-code="LINK-002"><a class="award magnetic" href="#awards" data-explorbot-eidx="e482">灵感站点</a><a class="award magnetic" href="#awards" data-explorbot-eidx="e483">视觉收录</a><a class="award magnetic" href="#awards" data-explorbot-eidx="e484">动效案例</a></div><div class="footer-grid" data-asset-code="LINK-001"><nav aria-label="页脚链接组 1"><a class="magnetic" href="#文字档案" data-explorbot-eidx="e487">文字档案</a><a class="magnetic" href="#行走路线" data-explorbot-eidx="e488">行走路线</a><a class="magnetic" href="#现场活动" data-explorbot-eidx="e489">现场活动</a></nav><nav aria-label="页脚链接组 2"><a class="magnetic" href="#演讲合作" data-explorbot-eidx="e491">演讲合作</a><a class="magnetic" href="#授权咨询" data-explorbot-eidx="e492">授权咨询</a><a class="magnetic" href="#关于项目" data-explorbot-eidx="e493">关于项目</a></nav><nav aria-label="页脚链接组 3"><a class="magnetic" href="#隐私政策" data-explorbot-eidx="e495">隐私政策</a><a class="magnetic" href="#服务条款" data-explorbot-eidx="e496">服务条款</a></nav></div><p>版权所有 2026</p></footer><div class="interaction-dialog" aria-hidden="true"><div class="interaction-dialog__panel" role="dialog" aria-modal="true" aria-label="交互提示" data-asset-code="BRAND-003"><button class="icon-button magnetic" type="button" aria-label="关闭弹窗"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button><h2></h2><p></p></div></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  
+
+<script src="/cursor-fluid/cursor-fluid.js" async="" data-cursor-fluid-source="true"></script><div id="cf-wrapper" class="constent lang-en_US" style="position: fixed; top: 0px; left: 0px; width: 100%; height: 100%; pointer-events: none; z-index: 1;"><section id="cf-root" class="page unsubscribed-page" data-component="WatercolorExperience" data-header="dark" data-header-props="companion" aria-hidden="true" data-asset-code="VIS-004"><div class="cursor-w hide-mobile hide-tablet loading" data-component="Cursor" data-fixed=""><svg class="cursor outer-circle" fill="none" viewBox="0 0 34 34" width="95" height="95" style="will-change: transform;"><ellipse class="out-circle circle" rx="16" ry="16" cx="17" cy="17" style="stroke: rgba(72, 68, 60, 0.94); opacity: 0.8;"></ellipse></svg><svg class="cursor inner-circle" fill="none" viewBox="0 0 34 34" width="95" height="95" style="will-change: transform;"><ellipse class="in-circle circle" rx="1.2" ry="1.2" cx="17" cy="17" stroke-width="0" style="fill: rgba(72, 68, 60, 0.94);"></ellipse><ellipse class="in-circle-down circle" rx="1.2" ry="1.2" cx="17" cy="17" stroke-width="0"></ellipse></svg><div class="hover-text" style="will-change: transform;"><p aria-label="查看文字"><span style="display: inline-block;"><div class="char-anim" aria-hidden="true" style="position: relative; display: inline-block;">查</div><div class="char-anim" aria-hidden="true" style="position: relative; display: inline-block;">看</div><div class="char-anim" aria-hidden="true" style="position: relative; display: inline-block;">文</div><div class="char-anim" aria-hidden="true" style="position: relative; display: inline-block;">字</div></span></p></div></div><div class="loader-experience" data-fixed="" data-component="LoaderExperience"><div class="center-wrapper"><div class="middle-w center" style="opacity: 0.0536;"><p class="loading-text center">Loading</p><canvas data-engine="three.js r149" width="340" height="340" style="position: absolute; top: 0px; left: 0px; height: 170px; width: 170px; z-index: -1; will-change: transform; translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) scale(0.2651, 0.2651);"></canvas></div><p class="enter-description center" aria-label="" style="opacity: 1;"></p></div></div><canvas class="xp-canvas" data-asset-code="VIS-004" data-engine="three.js r149" width="1280" height="720" style="opacity: 0; will-change: opacity; width: 1280px; height: 720px;"></canvas><div class="xp-assets" style="visibility:hidden;position:absolute;pointer-events:none"><video class="xp-videoTexture-base" muted="" loop="" crossorigin="anonymous" playsinline="" style="display:none"></video><video class="xp-videoTexture-over" muted="" loop="" crossorigin="anonymous" playsinline="" style="display:none"></video><audio class="loop-main" preload="none" loop=""><source src="./wp-content/themes/davidwhyte/resources/assets/xp/sounds/loop-main.mp3" type="audio/mpeg"></audio><audio class="loop-poem" preload="none" loop=""><source src="./wp-content/themes/davidwhyte/resources/assets/xp/sounds/loop-poem.mp3" type="audio/mpeg"></audio><audio class="loop-painting" preload="none" loop=""><source src="./wp-content/themes/davidwhyte/resources/assets/xp/sounds/loop-painting.mp3" type="audio/mpeg"></audio><audio class="over-cta-back" preload="none"><source src="./wp-content/themes/davidwhyte/resources/assets/xp/sounds/over-cta-back.mp3" type="audio/mpeg"></audio><audio class="over-cta-painting" preload="none"><source src="./wp-content/themes/davidwhyte/resources/assets/xp/sounds/over-cta-painting.mp3" type="audio/mpeg"></audio></div><section class="xp-section" data-hover="2" style="display:none"><button class="xp-btn xp-fullpaint-btn"><span>Back</span></button><button class="xp-btn xp-poem-btn"><span>Back</span></button><div class="xp-text-w" style="display:none"><div class="xp-text-sizer"><div class="xp-text" data-section="0"><div class="line-break"></div></div></div></div><button class="xp-scrollToExplore hidden"><span>Scroll to explore</span></button><div class="xp-fulltext"></div><div class="sound hidden is-off"><div class="sound__container"><svg viewBox="0 0 921.5 41.9"><path stroke="#000" fill="none" d="M0,0.5 c19.1,0,19.1,40.9,37.7,40.9"></path></svg></div></div></section><section class="advantages-section" data-component="Advantages" style="display:none"><div class="advantages-header" style="transform: translateY(144px);"></div><div class="advantages-content"><div class="a-title"></div><div class="a-cta-wrapper"></div><div class="gift-card"></div></div><div class="advantages-footer"><button class="xp-restart" type="button"></button></div></section></section></div><script src="http://127.0.0.1:5173/cursor-fluid/app.js"></script></body></html>

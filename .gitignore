@@ -1,12 +1,6 @@
+﻿.env
+*.pem
+__pycache__/
 node_modules/
-dist/
-logs/
-screenshots/
-original-*.js
-original-*.css
-original-*.html
-*.log
 .DS_Store
-.env
-.env.*
-!.env.example
+

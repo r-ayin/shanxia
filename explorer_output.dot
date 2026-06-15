@@ -1,0 +1,37 @@
+INFO:root:Exploring 127.0.0.1:5173
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Program Files\Python312\Scripts\explore.exe\__main__.py", line 7, in <module>
+  File "E:\x-tool\ai-web-explorer\src\ai_web_explorer\__init__.py", line 80, in main
+    explore_loop = loop.ExploreLoop(domain, url, openai_client, loop_config)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\x-tool\ai-web-explorer\src\ai_web_explorer\loop.py", line 51, in __init__
+    self._pw, self._page = self._init_browser(self._url)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\x-tool\ai-web-explorer\src\ai_web_explorer\loop.py", line 183, in _init_browser
+    cookies.accept_cookies_if_present(self._openai_client, page)
+  File "E:\x-tool\ai-web-explorer\src\ai_web_explorer\cookies.py", line 11, in accept_cookies_if_present
+    prompt_search_cookies = promptrepo.get_prompt("search_cookies")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\x-tool\ai-web-explorer\src\ai_web_explorer\promptrepo.py", line 128, in get_prompt
+    prompts = yaml.safe_load(f)
+              ^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Roaming\Python\Python312\site-packages\yaml\__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Roaming\Python\Python312\site-packages\yaml\__init__.py", line 79, in load
+    loader = Loader(stream)
+             ^^^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Roaming\Python\Python312\site-packages\yaml\loader.py", line 34, in __init__
+    Reader.__init__(self, stream)
+  File "C:\Users\admin\AppData\Roaming\Python\Python312\site-packages\yaml\reader.py", line 85, in __init__
+    self.determine_encoding()
+  File "C:\Users\admin\AppData\Roaming\Python\Python312\site-packages\yaml\reader.py", line 135, in determine_encoding
+    self.update(1)
+  File "C:\Users\admin\AppData\Roaming\Python\Python312\site-packages\yaml\reader.py", line 153, in update
+    self.update_raw()
+  File "C:\Users\admin\AppData\Roaming\Python\Python312\site-packages\yaml\reader.py", line 178, in update_raw
+    data = self.stream.read(size)
+           ^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x94 in position 7498: illegal multibyte sequence

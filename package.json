@@ -18,6 +18,8 @@
     "vite": "^6.0.7"
   },
   "devDependencies": {
+    "@ai-sdk/anthropic": "^3.0.84",
+    "@ai-sdk/openai": "^3.0.71",
     "@types/react": "^18.3.17",
     "@types/react-dom": "^18.3.5",
     "playwright": "^1.60.0",

@@ -1,0 +1,20 @@
+
+
+=== ExplorBot Session Started at 2026-06-14T22:22:51.520Z ===
+
+[2026-06-14T22:22:51.520Z] [INFO] Configuration loaded from: file:///E:/x-tool/xia/explorbot.config.js
+[2026-06-14T22:22:56.035Z] [INFO] chromium starting in headless mode
+[2026-06-14T22:22:56.035Z] [SUBSTEP] Enabling debug protocol for Chromium at http://localhost:9222
+[2026-06-14T22:22:58.057Z] [SUCCESS] Browser started, ready to explore
+
+
+=== ExplorBot Session Started at 2026-06-14T22:24:59.035Z ===
+
+[2026-06-14T22:24:59.035Z] [INFO] Configuration loaded from: file:///E:/x-tool/xia/explorbot.config.js
+[2026-06-14T22:25:01.863Z] [INFO] chromium starting in headless mode
+[2026-06-14T22:25:01.864Z] [SUBSTEP] Enabling debug protocol for Chromium at http://localhost:9222
+[2026-06-14T22:25:02.387Z] [SUCCESS] Browser started, ready to explore
+[2026-06-14T22:25:03.787Z] [STEP] I.amOnPage("http://127.0.0.1:5173")
+[2026-06-14T22:25:05.562Z] [INFO] Researching http://127.0.0.1:5173/ to understand the context...
+[2026-06-14T22:26:15.803Z] [WARNING] No locators parsed, retrying research (1/2)...
+[2026-06-14T22:26:16.836Z] [INFO] Researching http://127.0.0.1:5173/ to understand the context...

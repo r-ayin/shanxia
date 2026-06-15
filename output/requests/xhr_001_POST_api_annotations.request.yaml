@@ -1,0 +1,25 @@
+---
+method: POST
+url: /api/annotations
+fullUrl: /api/annotations
+headers:
+  sec-ch-ua-platform: "Windows"
+  referer: http://127.0.0.1:5173/
+  user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.7778.96 Safari/537.36
+  sec-ch-ua: "Chromium";v="148", "HeadlessChrome";v="148", "Not/A)Brand";v="99"
+  content-type: application/json
+  sec-ch-ua-mobile: ?0
+status: 200
+statusText: OK
+responseHeaders:
+  keep-alive: timeout=5
+  content-length: 44
+  date: Sun, 14 Jun 2026 22:25:03 GMT
+  content-type: application/json; charset=utf-8
+  connection: keep-alive
+timing: 0
+timestamp: 2026-06-14T22:25:04.050Z
+---
+{
+  "annotations": []
+}

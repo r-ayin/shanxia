@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>山夏.Skill — 私人灵感档案</title>
+  <title>山夏.skill</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,22 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="dns-prefetch" href="https://i.pravatar.cc">
   <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=80">
+
+  <!-- JSON-LD 结构化数据 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "山夏摄影",
+    "description": "杭州独立摄影师，新中式国风人文写真约拍。90后女摄，擅长安静清新风格。",
+    "url": "https://shanxia-website.pages.dev",
+    "areaServed": { "@type": "City", "name": "杭州" },
+    "priceRange": "¥399-¥3000",
+    "sameAs": [
+      "https://github.com/r-ayin/hangzhou-portrait-photography"
+    ]
+  }
+  </script>
 
   <!-- 本地生产版 React + 预编译应用（不再加载浏览器端 Babel） -->
   <script defer src="./vendor/react.production.min.js"></script>
@@ -365,7 +381,7 @@
     .biz-section.deep::before { display: none; }
     .biz-inner { max-width: 1240px; margin: 0 auto; }
     .biz-eyebrow {
-      font-family: var(--sans); font-size: 11px; letter-spacing: 0.32em;
+      font-family: var(--sans); font-size: 15px; letter-spacing: 0.38em;
       text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
     }
     .biz-title {
@@ -771,7 +787,7 @@
     const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
       "mode": "day",
       "typeface": "garamond",
-      "veil": "soft"
+      "veil": "clear"
     }/*EDITMODE-END*/;
 
     const STORAGE_KEY = '__tweaks__shanxia_skill__';
@@ -789,5 +805,8 @@
   <script defer src="./watercolor-fx/smooth-flow.js"></script>
 
   <script defer src="./app.js"></script>
+
+  <!-- 山夏 AI 咨询聊天 -->
+  <script defer src="./chat-widget.js"></script>
 </body>
 </html>

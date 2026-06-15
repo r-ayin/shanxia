@@ -1,0 +1,529 @@
+- button "标注":
+  - img
+  - text: 标注
+- text: 0 条
+- button "复制标注":
+  - img
+- button "下载标注":
+  - img
+- button "清空标注":
+  - img
+- banner:
+  - navigation "主导航":
+    - link "文字档案":
+      - /url: "#writing"
+    - link "行走路线":
+      - /url: "#walking"
+    - link "现场活动":
+      - /url: "#events"
+    - link "演讲合作":
+      - /url: "#speaking"
+    - link "共创项目":
+      - /url: "#creation"
+    - link "商店":
+      - /url: "#store"
+  - button "登录"
+  - link "订阅":
+    - /url: "#subscribe"
+- main:
+  - text: 私人灵感档案
+  - paragraph: 加载中
+  - paragraph: 进入你的作品档案，探索文字、影像、声音与地图体验
+  - article:
+    - heading "美是未竟的。" [level=2]
+    - paragraph: 每一件真正美的事物，都留有缺口。
+    - paragraph: 断臂的维纳斯比完整时更令人心悸。
+    - paragraph: 俳句在十七个音节后戛然而止，余韵却漫入整个房间。
+    - paragraph: 落日不会慢慢熄灭，它猛地沉下去：没有看够，才美。
+    - paragraph: 未竟，不是残缺，而是向观看者敞开的邀请。
+    - paragraph: 美拒绝被穷尽，所以它永远有一扇门没有关上。
+  - article:
+    - heading "美永不止息" [level=2]
+    - paragraph: 花谢，美不会因此消失，它还存在。
+    - paragraph: 存在在看花的人的眼睛里，
+    - paragraph: 存在在“那年春天”这几个字里，
+    - paragraph: 存在在下一朵花尚未开放的等待里。
+    - paragraph: 美是流动的守恒：它从一个形式里离开，必在另一处重新燃起。
+    - paragraph: 悲剧是美的，废墟是美的，沉默也是美的。
+    - paragraph: 美甚至在潜伏，让人暂时看不到，
+    - paragraph: 等待一个角度、
+    - paragraph: 一段时间、
+    - paragraph: 一双眼睛。
+  - button "打开画面"
+  - button "声音关闭":
+    - img
+  - heading "成为你自己作品宇宙的同行者" [level=2]
+  - paragraph: 这是一个可重新填充的沉浸式档案页：你可以放入自己的文字、图像、声音、视频、地图和会员内容。
+  - heading "可替换的内容权益" [level=2]
+  - article:
+    - text: "01"
+    - heading "文字与笔记" [level=3]
+    - paragraph: 将你的文章、手稿、札记与片段整理成可搜索、可收藏的私人档案。
+  - article:
+    - text: "02"
+    - heading "影像与声音" [level=3]
+    - paragraph: 放入访谈、课程、朗读、短片和环境音，让内容拥有可停留的现场感。
+  - article:
+    - text: "03"
+    - heading "地图与路径" [level=3]
+    - paragraph: 用互动地图串联地点、路线、作品来源和个人经历。
+  - text: 年度访问权益，支持试用或预约
+  - link "订阅 - ¥520 / 年":
+    - /url: "#checkout"
+    - text: 订阅 - ¥520 / 年
+    - img
+  - text: 赠送访问权益给他人
+  - link "赠送 - ¥520 / 年":
+    - /url: "#gift"
+    - text: 赠送 - ¥520 / 年
+    - img
+  - heading "常见问题" [level=2]
+  - article:
+    - button "这个页面可以换成我自己的主题吗？ 查看":
+      - text: 这个页面可以换成我自己的主题吗？
+      - strong: 查看
+    - paragraph: 可以。当前所有文字、图片、音频、纹理、会员按钮和页脚链接都已经拆成可替换元素。
+  - article:
+    - button "我需要准备哪些图片和素材？ 查看":
+      - text: 我需要准备哪些图片和素材？
+      - strong: 查看
+    - paragraph: 至少准备主视觉纹理、纸张或背景纹理、画面图集、品牌字体、三段体验文字、环境音频和订阅区文案。
+    - paragraph: 如果你有 3D 模型，也可以放入预留的 GLB 位置替换当前生成场景。
+  - article:
+    - button "鼠标跟随的水彩效果现在是怎样实现的？ 查看":
+      - text: 鼠标跟随的水彩效果现在是怎样实现的？
+      - strong: 查看
+    - paragraph: 页面使用低分辨率离屏画笔场记录鼠标轨迹，再由主画面着色器采样它来改变局部颜色、亮度、纹理和扩散感。
+  - article:
+    - button "订阅和礼品按钮现在连接到哪里？ 查看":
+      - text: 订阅和礼品按钮现在连接到哪里？
+      - strong: 查看
+    - paragraph: 目前用中文弹层占位，避免点击无响应。接入支付后可替换为 Stripe、WooCommerce 或你自己的结账页面。
+  - article:
+    - button "移动端会保留这些动效吗？ 查看":
+      - text: 移动端会保留这些动效吗？
+      - strong: 查看
+    - paragraph: 移动端保留滚动叙事和基础画面变化，鼠标专属的光标、水彩悬停和画笔场只在精细指针设备上启用。
+  - paragraph: 替换清单
+  - heading "当前所有填充元素分组" [level=2]
+  - text: 每个可替换元素都有唯一编码；你后续只要引用编码，我就能准确定位并替换。
+  - article:
+    - heading "01 品牌与基础文案" [level=3]
+    - paragraph: 控制站点名称、导航、按钮、弹层、页脚和通用提示语。
+    - text: 可替换项
+    - strong: BRAND-001
+    - heading "站点品牌名" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: BRAND-001
+    - paragraph:
+      - strong: 当前：
+      - text: 私人灵感档案
+    - paragraph:
+      - strong: 替换：
+      - text: 你的品牌、项目、艺术家或机构名称
+    - paragraph:
+      - strong: 规格：
+      - text: 中文 2-8 字或英文短品牌名
+    - code: src/content.ts:siteText.brand
+    - text: 可替换项
+    - strong: BRAND-002
+    - heading "顶部导航" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: BRAND-002
+    - paragraph:
+      - strong: 当前：
+      - text: 文字档案 / 行走路线 / 现场活动 / 演讲合作 / 共创项目 / 商店
+    - paragraph:
+      - strong: 替换：
+      - text: 你的栏目结构
+    - paragraph:
+      - strong: 规格：
+      - text: 建议 5-7 个栏目，每项 2-6 个中文字符
+    - code: src/content.ts:navItems
+    - text: 可替换项
+    - strong: BRAND-003
+    - heading "占位弹层文案" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: BRAND-003
+    - paragraph:
+      - strong: 当前：
+      - text: 生产路由、登录和结账流说明
+    - paragraph:
+      - strong: 替换：
+      - text: 真实路由、客服说明或表单入口
+    - paragraph:
+      - strong: 规格：
+      - text: 每个弹层标题 4-12 字，正文 1-2 句
+    - code: src/App.tsx:openPlaceholder
+  - article:
+    - heading "02 沉浸体验文字" [level=3]
+    - paragraph: 控制首屏滚动叙事、全文面板和鼠标 hover 提示。
+    - text: 可替换项
+    - strong: EXP-001
+    - heading "开屏居中标题" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: EXP-001
+    - paragraph:
+      - strong: 当前：
+      - text: 山夏.Skill
+    - paragraph:
+      - strong: 替换：
+      - text: 你的项目名、品牌名或作品标题
+    - paragraph:
+      - strong: 规格：
+      - text: 建议 2-12 个中文字符；可含少量英文或符号
+    - code: src/content.ts:openingHeroTitle
+    - text: 可替换项
+    - strong: EXP-002
+    - heading "全文展开面板" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: EXP-002
+    - paragraph:
+      - strong: 当前：
+      - text: 自动拼接两段开屏诗文
+    - paragraph:
+      - strong: 替换：
+      - text: 完整长文、作品节选、策展声明
+    - paragraph:
+      - strong: 规格：
+      - text: 建议 120-320 个中文字符，过长需分段
+    - code: src/components/ExperienceStage.tsx:full-poem
+    - text: 可替换项
+    - strong: EXP-003
+    - heading "画面展开面板" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: EXP-003
+    - paragraph:
+      - strong: 当前：
+      - text: 说明当前生成水彩层可替换
+    - paragraph:
+      - strong: 替换：
+      - text: 你的主图说明、作品介绍或图像标题
+    - paragraph:
+      - strong: 规格：
+      - text: 1 句主标题或 2 句短说明
+    - code: src/components/ExperienceStage.tsx:painting-panel
+    - text: 可替换项
+    - strong: EXP-004
+    - heading "第一屏小诗" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: EXP-004
+    - paragraph:
+      - strong: 当前：
+      - text: 美是未竟的。
+    - paragraph:
+      - strong: 替换：
+      - text: 你的开屏诗文、宣言或短文
+    - paragraph:
+      - strong: 规格：
+      - text: 1 个大标题，5-8 行正文；正文单行建议 14-32 个中文字符
+    - code: src/content.ts:openingPoems[0]
+    - text: 可替换项
+    - strong: EXP-005
+    - heading "第二屏延续小诗" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: EXP-005
+    - paragraph:
+      - strong: 当前：
+      - text: 美永不止息
+    - paragraph:
+      - strong: 替换：
+      - text: 第一屏文字的延续、第二段宣言或作品注释
+    - paragraph:
+      - strong: 规格：
+      - text: 1 个大标题，5-8 行正文；与第一屏保持同一排版体系
+    - code: src/content.ts:openingPoems[1]
+  - article:
+    - heading "03 三维画布场景与鼠标水彩" [level=3]
+    - paragraph: 控制全屏画布、离屏画笔场、粒子、纸面和画面纹理。
+    - text: 可替换项
+    - strong: VIS-001
+    - heading "3D 场景模型" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: VIS-001
+    - paragraph:
+      - strong: 当前：
+      - text: 程序生成的水彩平面
+    - paragraph:
+      - strong: 替换：
+      - text: 你的 GLB/GLTF 场景、纸张、书页或空间模型
+    - paragraph:
+      - strong: 规格：
+      - text: 三维模型文件，建议小于 2MB，中心在原点附近
+    - code: public/authorized/xp/models/scene.glb
+    - text: 可替换项
+    - strong: VIS-002
+    - heading "纸张/背景纹理" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: VIS-002
+    - paragraph:
+      - strong: 当前：
+      - text: 着色器生成的纸面噪声
+    - paragraph:
+      - strong: 替换：
+      - text: 纸张、布料、墙面、自然纹理等
+    - paragraph:
+      - strong: 规格：
+      - text: 图片文件，2048x2048 或 4096x4096
+    - code: public/authorized/xp/textures/paper/texture.jpg
+    - text: 可替换项
+    - strong: COVER-001
+    - heading "第一屏封面图" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: COVER-001
+    - paragraph:
+      - strong: 当前：
+      - text: 树冠与天空照片
+    - paragraph:
+      - strong: 替换：
+      - text: 你的第一张开屏封面
+    - paragraph:
+      - strong: 规格：
+      - text: 建议横图 2560x1440 或更高，安全主体避开左侧诗文区
+    - code: public/authorized/xp/covers/opening-01.jpg
+    - text: 可替换项
+    - strong: COVER-002
+    - heading "第二屏封面图" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: COVER-002
+    - paragraph:
+      - strong: 当前：
+      - text: 湖边人物照片
+    - paragraph:
+      - strong: 替换：
+      - text: 你的第二张开屏封面
+    - paragraph:
+      - strong: 规格：
+      - text: 建议横图 2560x1440 或更高，主体位于中右区域更稳定
+    - code: public/authorized/xp/covers/opening-02.jpg
+    - text: 可替换项
+    - strong: VIS-003
+    - heading "主画面图集" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: VIS-003
+    - paragraph:
+      - strong: 当前：
+      - text: 生成的水彩颜色场
+    - paragraph:
+      - strong: 替换：
+      - text: 你的绘画、照片、展览图、产品局部
+    - paragraph:
+      - strong: 规格：
+      - text: 图片文件，横向 2048px 以上
+    - code: public/authorized/xp/textures/atlas/texture.jpg
+    - text: 可替换项
+    - strong: VIS-004
+    - heading "鼠标水彩光标与流体效果" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: VIS-004
+    - paragraph:
+      - strong: 当前：
+      - text: 已集成 dw-components/cursor-fluid.js、app.js 和 cursor-fluid-min.css
+    - paragraph:
+      - strong: 替换：
+      - text: 替换为你自己的光标效果包或移除此组件
+    - paragraph:
+      - strong: 规格：
+      - text: 参见 public/cursor-fluid/ 目录，包含引擎 app.js
+    - code: public/cursor-fluid/
+  - article:
+    - heading "04 图片、视频与声音" [level=3]
+    - paragraph: 控制体验音轨、按钮声音、未来视频纹理和社交分享素材。
+    - text: 可替换项
+    - strong: MEDIA-001
+    - heading "主环境音" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: MEDIA-001
+    - paragraph:
+      - strong: 当前：
+      - text: 浏览器音频生成的低频氛围音
+    - paragraph:
+      - strong: 替换：
+      - text: 你的主循环音频
+    - paragraph:
+      - strong: 规格：
+      - text: 音频文件，30-90 秒无缝循环
+    - code: public/authorized/xp/sounds/loop-main.mp3
+    - text: 可替换项
+    - strong: MEDIA-002
+    - heading "文字段落音轨" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: MEDIA-002
+    - paragraph:
+      - strong: 当前：
+      - text: 浏览器音频生成的三角波氛围音
+    - paragraph:
+      - strong: 替换：
+      - text: 朗读、环境声、乐器或空间声
+    - paragraph:
+      - strong: 规格：
+      - text: 音频文件，30-90 秒无缝循环
+    - code: public/authorized/xp/sounds/loop-poem.mp3
+    - text: 可替换项
+    - strong: MEDIA-003
+    - heading "画面段落音轨" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: MEDIA-003
+    - paragraph:
+      - strong: 当前：
+      - text: 浏览器音频生成的低频画面音
+    - paragraph:
+      - strong: 替换：
+      - text: 更明亮或更具质感的场景音
+    - paragraph:
+      - strong: 规格：
+      - text: 音频文件，30-90 秒无缝循环
+    - code: public/authorized/xp/sounds/loop-painting.mp3
+    - text: 可替换项
+    - strong: MEDIA-004
+    - heading "分享封面图" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: MEDIA-004
+    - paragraph:
+      - strong: 当前：
+      - text: 暂无真实分享图
+    - paragraph:
+      - strong: 替换：
+      - text: 你的社交分享主图
+    - paragraph:
+      - strong: 规格：
+      - text: 1200x630 图片文件
+    - code: public/authorized/social/share-cover.jpg
+  - article:
+    - heading "05 订阅、问答与转化模块" [level=3]
+    - paragraph: 控制权益、价格、常见问答、订阅和礼品按钮。
+    - text: 可替换项
+    - strong: BIZ-001
+    - heading "订阅权益三项" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: BIZ-001
+    - paragraph:
+      - strong: 当前：
+      - text: 文字与笔记 / 影像与声音 / 地图与路径
+    - paragraph:
+      - strong: 替换：
+      - text: 你的服务权益、产品卖点或会员内容
+    - paragraph:
+      - strong: 规格：
+      - text: 3 项，每项标题 4-8 字，描述 20-45 字
+    - code: src/content.ts:benefits
+    - text: 可替换项
+    - strong: BIZ-002
+    - heading "订阅按钮与价格" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: BIZ-002
+    - paragraph:
+      - strong: 当前：
+      - text: 订阅 - ¥520 / 年
+    - paragraph:
+      - strong: 替换：
+      - text: 你的价格、周期和结账链接
+    - paragraph:
+      - strong: 规格：
+      - text: 按钮文字建议 8-14 字
+    - code: src/App.tsx:SubscriptionSection
+    - text: 可替换项
+    - strong: BIZ-003
+    - heading "常见问题" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: BIZ-003
+    - paragraph:
+      - strong: 当前：
+      - text: 5 条中文问题与回答
+    - paragraph:
+      - strong: 替换：
+      - text: 你的购买说明、授权说明、会员说明
+    - paragraph:
+      - strong: 规格：
+      - text: 建议 4-7 条，每条回答 1-2 段
+    - code: src/content.ts:faqItems
+  - article:
+    - heading "06 页脚、奖项与外部链接" [level=3]
+    - paragraph: 控制页脚栏目、奖项徽标、政策链接和外部跳转。
+    - text: 可替换项
+    - strong: LINK-001
+    - heading "页脚链接组" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: LINK-001
+    - paragraph:
+      - strong: 当前：
+      - text: 文字档案 / 行走路线 / 现场活动 / 演讲合作 / 授权咨询 / 关于项目
+    - paragraph:
+      - strong: 替换：
+      - text: 你的站点页脚结构
+    - paragraph:
+      - strong: 规格：
+      - text: 2-3 组，每组 2-4 项
+    - code: src/content.ts:footerGroups
+    - text: 可替换项
+    - strong: LINK-002
+    - heading "奖项/外链标签" [level=4]
+    - paragraph:
+      - strong: 编码：
+      - text: LINK-002
+    - paragraph:
+      - strong: 当前：
+      - text: 灵感站点 / 视觉收录 / 动效案例
+    - paragraph:
+      - strong: 替换：
+      - text: 媒体报道、社交账号、合作伙伴
+    - paragraph:
+      - strong: 规格：
+      - text: 3 个以内，保持短标签
+    - code: src/App.tsx:Footer
+  - paragraph: 分享这段体验
+  - button "重新开始体验":
+    - img
+    - text: 重新开始体验
+  - button "声音关闭":
+    - img
+    - text: 声音关闭
+- contentinfo:
+  - link "灵感站点":
+    - /url: "#awards"
+  - link "视觉收录":
+    - /url: "#awards"
+  - link "动效案例":
+    - /url: "#awards"
+  - navigation "页脚链接组 1":
+    - link "文字档案":
+      - /url: "#文字档案"
+    - link "行走路线":
+      - /url: "#行走路线"
+    - link "现场活动":
+      - /url: "#现场活动"
+  - navigation "页脚链接组 2":
+    - link "演讲合作":
+      - /url: "#演讲合作"
+    - link "授权咨询":
+      - /url: "#授权咨询"
+    - link "关于项目":
+      - /url: "#关于项目"
+  - navigation "页脚链接组 3":
+    - link "隐私政策":
+      - /url: "#隐私政策"
+    - link "服务条款":
+      - /url: "#服务条款"
+  - paragraph: 版权所有 2026
